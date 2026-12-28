@@ -152,7 +152,7 @@ def _instructions(harness):
         lines = (
             "Use the igniterail and ignite-agents skills to run the engineering workflow.",
             "Use ignite-memory and the igniterail CLI to orient before reading source.",
-            "Follow the ignite-lead, ignite-plan, ignite-build, ignite-verify, and ignite-handoff skills.",
+            "Follow the ignite-lead, ignite-plan, ignite-build, ignite-verify, ignite-handoff, and ignite-audit skills.",
         )
     else:
         entry = "the igniterail skill" if harness == "codex" else "the /igniterail command"

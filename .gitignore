@@ -3,6 +3,7 @@ __pycache__/
 .pytest_cache/
 IgniteRail-Stack.html
 *.png
+!docs/images/*.png
 STATE.md
 .igniterail/
 .ignitestack/

@@ -4,6 +4,7 @@ from copy import deepcopy
 from datetime import datetime
 from hashlib import sha256
 from html import escape
+from importlib.util import find_spec
 import json
 import os
 from pathlib import Path
@@ -73,6 +74,22 @@ class PackagingTests(TempCase):
         manifest = json.loads((KIT_ROOT / "manifest.json").read_text(encoding="utf-8"))
         self.assertEqual(project["project"]["version"], __version__)
         self.assertEqual(manifest["version"], __version__)
+
+    @unittest.skipUnless(find_spec("setuptools"), "setuptools is required to build the kit")
+    def test_build_py_bundles_audit_skill(self):
+        build_lib = self.root / "lib"
+        result = subprocess.run(
+            [sys.executable, "setup.py", "egg_info", "--egg-base", str(self.root),
+             "build_py", "--build-lib", str(build_lib)],
+            cwd=KIT_ROOT,
+            capture_output=True,
+            text=True,
+            timeout=60,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
+        skill = Path("skills/ignite-audit/SKILL.md")
+        bundled = build_lib / "igniterail" / "_kit" / skill
+        self.assertEqual(bundled.read_bytes(), (KIT_ROOT / skill).read_bytes())
 
 
 class ConfigTests(TempCase):
@@ -492,10 +509,22 @@ class NativeArtifactTests(TempCase):
         sources = _sources(KIT_ROOT)
         self.assertEqual(set(sources), {
             "igniterail", "ignite-agents", "ignite-memory", "ignite-lead", "ignite-plan",
-            "ignite-build", "ignite-verify", "ignite-handoff",
+            "ignite-build", "ignite-verify", "ignite-handoff", "ignite-audit",
             *(f"ignite-agents/{path.name}" for path in (KIT_ROOT / "agents").glob("*.md")),
         })
         self.assertEqual(sum(key.startswith("ignite-agents/") for key in sources), 11)
+
+    def test_audit_skill_frontmatter(self):
+        raw = _sources(KIT_ROOT)["ignite-audit"]
+        self.assertNotIn(b"\r", raw)
+        self.assertEqual(raw.splitlines()[:4], [
+            b"---",
+            b"name: ignite-audit",
+            b"description: Run an adversarial codebase speed, slop, test-quality, and CI audit "
+            b"with cross-family Finder-vs-Defender verification, measured before/after metrics, "
+            b"and human approval gates.",
+            b"---",
+        ])
 
     def test_native_preview_install_idempotency_drift_and_repair(self):
         for name, instructions in (("claude", "CLAUDE.md"), ("opencode", "AGENTS.md"),

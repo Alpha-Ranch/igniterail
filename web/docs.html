@@ -1,0 +1,1499 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IgniteRail Docs — Multi-Agent Engineering Stack &amp; CLI Reference</title>
+<meta name="description" content="IgniteRail v1.3.0 documentation: 11 specialist agents, 10 model slots, 6-phase lifecycle, 31 harnesses, 9 skills, guardrails, and the complete 14-command CLI reference.">
+<meta name="theme-color" content="#09090b">
+<link rel="canonical" href="https://alpharanchai.com/igniterail/docs.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IgniteRail">
+<meta property="og:title" content="IgniteRail Docs — Multi-Agent Engineering Stack &amp; CLI Reference">
+<meta property="og:description" content="Every agent, slot, skill, harness, guardrail, and CLI command in IgniteRail v1.3.0 — with exact flags, exit codes, and copyable examples.">
+<meta property="og:url" content="https://alpharanchai.com/igniterail/docs.html">
+<meta property="og:image" content="https://alpharanchai.com/igniterail/igniterail-chart.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Alpha_RanchAI">
+<meta name="twitter:title" content="IgniteRail Docs — Multi-Agent Engineering Stack &amp; CLI Reference">
+<meta name="twitter:description" content="11 specialist agents, 10 model slots, 31 harnesses, 9 skills, and the full CLI reference for IgniteRail v1.3.0.">
+<meta name="twitter:image" content="https://alpharanchai.com/igniterail/igniterail-chart.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3.5' fill='%2309090b'/%3E%3Cpath d='M5.4 1 8.4 6.2 5.4 14.6 2.4 6.2Z' fill='%2322d3ee'/%3E%3Cpath d='M5.4 1 8.4 6.2 5.4 7.8Z' fill='%2367e8f9'/%3E%3Cpath d='M5.4 1 2.4 6.2 5.4 7.8Z' fill='%230891b2'/%3E%3Cpath d='M10.6 4.2 14 7.6 10.6 11' fill='none' stroke='%2367e8f9' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#09090b;--surface-1:#0f0f12;--surface-2:#16161a;--surface-3:#1e1e24;--line:rgba(255,255,255,.08);--line-strong:rgba(255,255,255,.16);--text:#fafafa;--text-2:#a1a1aa;--cyan:#22d3ee;--cyan-bright:#67e8f9;--emerald:#34d399;--amber:#fbbf24;--indigo:#818cf8;--sans:"Geist","Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Geist Mono","JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;--r-ctl:6px;--r-card:10px;--r-shell:14px;--ease:cubic-bezier(.2,0,0,1);--nav-h:56px}
+*,*:before,*:after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(#ffffff0b 1px,#0000 1px);background-size:32px 32px}
+h1,h2,h3,h4,p,ul,ol,figure,fieldset{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+code,kbd,pre,.mono{font-family:var(--mono)}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:4px}
+::selection{background:#22d3ee47}
+.sr-only{position:absolute;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;width:1px;height:1px;margin:-1px;padding:0}
+.skip{position:absolute;z-index:60;top:-60px;left:12px;background:var(--surface-2);border:1px solid var(--line-strong);border-radius:var(--r-ctl);padding:10px 14px;font-size:14px;transition:top .15s var(--ease)}
+.skip:focus{top:12px}
+.container{width:100%;max-width:1200px;margin:0 auto;padding:0 24px}
+code{font-size:.875em;color:var(--cyan-bright);background:#22d3ee12;border:1px solid #22d3ee2e;border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+h1{letter-spacing:-.035em;font-size:clamp(2rem,4.6vw,3.25rem);font-weight:600;line-height:1.05}
+h2{letter-spacing:-.025em;font-size:clamp(1.5rem,3vw,2.125rem);font-weight:600;line-height:1.12}
+h3{letter-spacing:-.01em;font-size:1.125rem;font-weight:600;line-height:1.3}
+h4{font-size:.9375rem;font-weight:600;line-height:1.4}
+.eyebrow{font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);font-size:.75rem;font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--line-strong);border-radius:var(--r-ctl);background:0 0;color:var(--text);font-size:.9375rem;font-weight:500;cursor:pointer;transition:background .15s var(--ease),border-color .15s var(--ease),color .15s var(--ease),transform .15s var(--ease)}
+.btn:hover{background:var(--surface-2);border-color:#ffffff38}
+.btn:active{transform:translateY(1px)}
+.btn--primary{background:var(--emerald);border-color:var(--emerald);color:#04120c;font-weight:600}
+.btn--primary:hover{background:#5ee0b0;border-color:#5ee0b0}
+.btn--sm{min-height:44px;padding:0 12px;font-size:.8125rem}
+.btn--ghost{border-color:var(--line);color:var(--text-2)}
+.btn--ghost:hover{color:var(--text)}
+.btn--x{min-height:44px;border-color:#22d3ee66;background:#22d3ee0f;color:var(--cyan);font-weight:600}
+.btn--x:hover{border-color:var(--cyan);background:#22d3ee1f;color:var(--cyan-bright)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 8px;border:1px solid var(--line-strong);border-radius:var(--r-ctl);background:var(--surface-1);color:var(--text-2);font-family:var(--mono);font-size:.72rem;letter-spacing:.02em;white-space:nowrap}
+.chip--cyan{color:var(--cyan);background:#22d3ee12;border-color:#22d3ee52}
+.chip--emerald{color:var(--emerald);background:#34d39912;border-color:#34d39952}
+.chip--amber{color:var(--amber);background:#fbbf2412;border-color:#fbbf2452}
+.chip--indigo{color:var(--indigo);background:#818cf812;border-color:#818cf852}
+.nav{position:sticky;top:0;z-index:50;background:rgba(9,9,11,.82);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid #0000;transition:border-color .15s var(--ease)}
+.nav.is-scrolled{border-bottom-color:var(--line);box-shadow:0 8px 24px -18px rgba(0,0,0,.9)}
+.nav-inner{display:flex;align-items:center;gap:16px;min-height:var(--nav-h)}
+.brand{display:inline-flex;align-items:center;gap:9px;min-height:44px;font-weight:600;letter-spacing:-.01em}
+.nav-links{display:flex;align-items:center;gap:2px;margin-left:auto;min-width:0}
+.nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border-radius:var(--r-ctl);color:var(--text-2);font-size:.875rem;white-space:nowrap;transition:color .15s var(--ease),background .15s var(--ease)}
+.nav-links a:hover{color:var(--text);background:var(--surface-2)}
+.nav-links a[aria-current=page]{color:var(--text);background:var(--surface-2)}
+.nav-toggle{display:none;align-items:center;justify-content:center;width:44px;height:44px;margin-left:auto;border:1px solid var(--line-strong);border-radius:var(--r-ctl);background:0 0;cursor:pointer}
+.nav-toggle svg{color:var(--text-2)}
+.nav-menu{display:none;border-top:1px solid var(--line);background:var(--surface-1);padding:8px 0 16px}
+.nav-menu.is-open{display:block}
+.nav-menu a{display:flex;align-items:center;min-height:44px;padding:0 24px;color:var(--text-2);font-size:.9375rem}
+.nav-menu a:hover{color:var(--text);background:var(--surface-2)}
+.hero{padding:64px 0 24px}
+.hero-lede{max-width:70ch;margin-top:16px;color:var(--text-2);font-size:1.0625rem}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.docs-shell{display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;align-items:start;padding-bottom:96px}
+.docs-side{position:sticky;top:calc(var(--nav-h) + 24px);max-height:calc(100vh - var(--nav-h) - 48px);overflow-y:auto;padding-right:4px}
+.side-search{display:flex;flex-direction:column;gap:8px}
+#docs-search{width:100%;min-height:44px;padding:0 12px;border:1px solid var(--line-strong);border-radius:var(--r-ctl);background:var(--surface-1);color:var(--text);font-size:.875rem}
+#docs-search::placeholder{color:var(--text-2)}
+#docs-search:focus{border-color:var(--cyan)}
+.side-count{font-family:var(--mono);font-size:.72rem;color:var(--text-2);min-height:1.2em}
+.toc{margin-top:20px}
+.toc-title{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-2)}
+.toc-list{margin-top:8px;display:flex;flex-direction:column;gap:1px}
+.toc-list a{display:flex;align-items:baseline;gap:8px;padding:7px 10px;border-left:2px solid transparent;border-radius:0 var(--r-ctl) var(--r-ctl) 0;color:var(--text-2);font-size:.8125rem;line-height:1.35;transition:color .15s var(--ease),background .15s var(--ease),border-color .15s var(--ease)}
+.toc-list a:hover{color:var(--text);background:var(--surface-2)}
+.toc-list a.is-active{color:var(--text);background:var(--surface-2);border-left-color:var(--cyan)}
+.toc-num{font-family:var(--mono);font-size:.68rem;color:var(--cyan)}
+.jump{display:none;margin-top:16px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface-1)}
+.jump summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:0 14px;cursor:pointer;font-size:.875rem;font-weight:500;list-style:none}
+.jump summary::-webkit-details-marker{display:none}
+.jump summary:after{content:"+";font-family:var(--mono);color:var(--cyan)}
+.jump[open] summary:after{content:"–"}
+.jump .toc-list{padding:0 10px 12px}
+.docs-main{min-width:0;max-width:860px}
+.doc-section{padding:40px 0;border-top:1px solid var(--line);scroll-margin-top:calc(var(--nav-h) + 24px)}
+.doc-section:first-child{border-top:0;padding-top:8px}
+.doc-section h2{margin-top:8px}
+.doc-section h3{margin-top:32px}
+.doc-section h4{margin-top:20px}
+.lede{max-width:74ch;margin-top:14px;color:var(--text-2);font-size:1.0625rem}
+.doc-section p{margin-top:12px;max-width:74ch}
+.doc-section p.tight{margin-top:8px}
+.bullets{margin-top:12px;display:flex;flex-direction:column;gap:10px;max-width:74ch}
+.bullets li{position:relative;padding-left:20px;color:var(--text-2)}
+.bullets li:before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--cyan)}
+.bullets li strong{color:var(--text);font-weight:600}
+.bullets--amber li:before{background:var(--amber)}
+.bullets--emerald li:before{background:var(--emerald)}
+.steps{counter-reset:step;margin-top:14px;display:flex;flex-direction:column;gap:10px;max-width:74ch}
+.steps li{counter-increment:step;position:relative;padding-left:34px;color:var(--text-2)}
+.steps li:before{content:counter(step);position:absolute;left:0;top:1px;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border:1px solid #22d3ee52;border-radius:var(--r-ctl);background:#22d3ee12;color:var(--cyan);font-family:var(--mono);font-size:.72rem}
+.steps li strong{color:var(--text);font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:12px;margin-top:24px}
+.fact{display:flex;flex-direction:column;gap:2px;padding:14px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface-1)}
+.fact-n{font-size:1.5rem;font-weight:600;letter-spacing:-.02em;color:var(--cyan)}
+.fact-l{font-family:var(--mono);font-size:.72rem;color:var(--text-2)}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin-top:16px}
+.flow-step{flex:1 1 168px;min-width:0;padding:14px;border:1px solid var(--line-strong);border-radius:var(--r-card);background:var(--surface-1)}
+.flow-k{font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;color:var(--cyan)}
+.flow-t{margin-top:6px;font-size:.875rem;color:var(--text)}
+.flow-arrow{display:flex;align-items:center;justify-content:center;color:var(--cyan);font-family:var(--mono);font-size:1.125rem}
+.rail{margin-top:16px;padding:14px 16px;border-left:2px solid var(--cyan);border-radius:0 var(--r-card) var(--r-card) 0;background:var(--surface-1)}
+.rail-t{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--cyan)}
+.rail-list{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px 10px}
+.rail-list li{font-size:.8125rem;color:var(--text-2)}
+.rail-list li:not(:last-child):after{content:" ·";color:var(--line-strong)}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:16px}
+.card{padding:16px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface-1);min-width:0}
+.card h4{margin-top:0}
+.card p{margin-top:8px;font-size:.875rem;color:var(--text-2)}
+.card--cyan{border-color:#22d3ee52;background:#22d3ee0a}
+.card--amber{border-color:#fbbf2452;background:#fbbf240a}
+.card--emerald{border-color:#34d39952;background:#34d3990a}
+.card--indigo{border-color:#818cf852;background:#818cf80a}
+.table-wrap{margin-top:16px;max-width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface-1)}
+.docs-table{width:100%;min-width:560px;border-collapse:collapse}
+.docs-table th,.docs-table td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);font-size:.8125rem;line-height:1.5}
+.docs-table thead th{background:var(--surface-2);color:var(--text-2);font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.docs-table tbody tr:last-child td{border-bottom:0}
+.docs-table tbody tr:hover{background:#ffffff05}
+.docs-table td.num{font-family:var(--mono);color:var(--text-2);white-space:nowrap}
+.docs-table td.mono{font-family:var(--mono);overflow-wrap:anywhere}
+.docs-table td.mono:first-child{white-space:nowrap}
+.docs-table .yes{color:var(--emerald);font-family:var(--mono)}
+.docs-table .no{color:var(--text-2);font-family:var(--mono)}
+.code-block{margin-top:16px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--bg);overflow:hidden}
+.code-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px 8px 14px;border-bottom:1px solid var(--line);background:var(--surface-2);font-family:var(--mono);font-size:.72rem;color:var(--text-2)}
+.copy-btn{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 12px;border:1px solid var(--line-strong);border-radius:var(--r-ctl);background:var(--surface-3);color:var(--text);font-family:var(--mono);font-size:.72rem;cursor:pointer;transition:background .15s var(--ease),border-color .15s var(--ease),color .15s var(--ease)}
+.copy-btn:hover{border-color:var(--cyan);color:var(--cyan-bright)}
+.copy-btn.is-done{border-color:#34d39952;background:#34d39912;color:var(--emerald)}
+.code-block pre{margin:0;padding:14px;overflow:auto;font-size:.8125rem;line-height:1.65;color:var(--text)}
+.code-block pre code{background:0 0;border:0;padding:0;font-size:inherit;color:inherit;overflow-wrap:normal}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:16px}
+.kv div{padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface-1)}
+.kv dt{font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;color:var(--text-2)}
+.kv dd{margin:4px 0 0;font-size:.875rem;color:var(--text)}
+.callout{margin-top:16px;padding:14px 16px;border:1px solid var(--line-strong);border-radius:var(--r-card);background:var(--surface-1);font-size:.875rem;color:var(--text-2)}
+.callout strong{color:var(--text)}
+.callout--amber{border-color:#fbbf2452;background:#fbbf240a}
+.callout--cyan{border-color:#22d3ee52;background:#22d3ee0a}
+.callout--emerald{border-color:#34d39952;background:#34d3990a}
+.callout p{margin-top:8px}
+.callout p:first-child{margin-top:0}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.empty{margin-top:24px;padding:24px;border:1px dashed var(--line-strong);border-radius:var(--r-card);background:var(--surface-1);color:var(--text-2);font-size:.9375rem}
+.empty button{margin-top:12px}
+.community{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:16px}
+.community a{display:flex;flex-direction:column;gap:4px;padding:16px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface-1);transition:border-color .15s var(--ease),background .15s var(--ease)}
+.community a:hover{border-color:#22d3ee66;background:var(--surface-2)}
+.community strong{font-size:.9375rem}
+.community span{font-size:.8125rem;color:var(--text-2)}
+.footer{border-top:1px solid var(--line);background:var(--bg);color:var(--text-2);padding:40px 0 56px}
+.footer-inner{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;font-size:.875rem}
+.footer-brand{display:inline-flex;align-items:center;gap:8px;color:var(--text);font-weight:600}
+.footer nav{display:flex;flex-wrap:wrap;gap:4px}
+.footer nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border-radius:var(--r-ctl)}
+.footer nav a:hover{color:var(--text);background:var(--surface-2)}
+.footer-meta{margin-left:auto;font-family:var(--mono);font-size:.75rem}
+.footer-close{margin-top:16px;font-size:.8125rem}
+@media (max-width:1023px){
+.container{padding:0 20px}
+.nav-links{display:none}
+.nav-toggle{display:inline-flex}
+.hero{padding:40px 0 16px}
+.docs-shell{grid-template-columns:minmax(0,1fr);gap:24px;padding-bottom:64px}
+.docs-side{position:static;max-height:none;overflow:visible;padding-right:0}
+.toc{display:none}
+.jump{display:block}
+.doc-section{padding:32px 0}
+}
+@media (max-width:639px){
+.container{padding:0 16px}
+.flow{flex-direction:column}
+.flow-arrow{transform:rotate(90deg)}
+.footer-meta{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+<div class="container nav-inner">
+<a class="brand" href="./" aria-label="IgniteRail by Alpha Ranch AI">
+<svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.4 1 8.4 6.2 5.4 14.6 2.4 6.2Z" fill="#22d3ee"/><path d="M5.4 1 8.4 6.2 5.4 7.8Z" fill="#67e8f9"/><path d="M5.4 1 2.4 6.2 5.4 7.8Z" fill="#0891b2"/><path d="M10.6 4.2 14 7.6 10.6 11" fill="none" stroke="#67e8f9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span>IgniteRail</span>
+</a>
+<nav class="nav-links" aria-label="Primary">
+<a href="./">Configurator</a>
+<a href="docs.html" aria-current="page">Docs</a>
+<a href="./DECISION_MODEL.md">Decision Spec</a>
+<a href="https://github.com/Alpha-Ranch/igniterail" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+<a href="https://x.com/Alpha_RanchAI" target="_blank" rel="noopener noreferrer">Follow @Alpha_RanchAI ↗</a>
+</nav>
+<button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu">
+<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>
+</button>
+</div>
+<nav class="nav-menu" id="nav-menu" aria-label="Mobile">
+<a href="./">Configurator</a>
+<a href="docs.html" aria-current="page">Docs</a>
+<a href="./DECISION_MODEL.md">Decision Spec</a>
+<a href="https://github.com/Alpha-Ranch/igniterail" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+<a href="https://x.com/Alpha_RanchAI" target="_blank" rel="noopener noreferrer">Follow @Alpha_RanchAI ↗</a>
+</nav>
+</header>
+
+<main id="main">
+<div class="container">
+<div class="hero">
+<p class="eyebrow">IgniteRail v1.3.0 · Documentation</p>
+<h1>Multi-agent engineering stack &amp; CLI reference.</h1>
+<p class="hero-lede">Everything the kit ships: 11 specialist agents, 10 model slots, a 6-phase lifecycle, 9 skills, 31 harnesses, the guardrails that can stop a build, and all 14 public CLI commands with exact flags and exit codes.</p>
+<div class="hero-meta">
+<span class="chip chip--cyan">Python 3.11+ · stdlib only</span>
+<span class="chip chip--emerald">Local-first</span>
+<span class="chip chip--indigo">31 harnesses</span>
+<span class="chip chip--amber">Human-only release</span>
+</div>
+</div>
+
+<div class="docs-shell">
+<aside class="docs-side" aria-label="Documentation tools">
+<div class="side-search">
+<label class="sr-only" for="docs-search">Filter documentation</label>
+<input id="docs-search" type="search" placeholder="Filter docs — agent, skill, flag…" aria-label="Filter documentation" autocomplete="off" spellcheck="false">
+<p class="side-count" id="docs-search-count" role="status" aria-live="polite">12 sections · type to filter</p>
+</div>
+<nav class="toc" aria-label="Documentation sections">
+<p class="toc-title">On this page</p>
+<ol class="toc-list">
+<li><a data-toc-link href="#overview"><span class="toc-num">01</span><span>Overview &amp; Architecture</span></a></li>
+<li><a data-toc-link href="#install"><span class="toc-num">02</span><span>Install &amp; Quickstart</span></a></li>
+<li><a data-toc-link href="#lifecycle"><span class="toc-num">03</span><span>6-Phase Lifecycle</span></a></li>
+<li><a data-toc-link href="#agents"><span class="toc-num">04</span><span>Specialist Agents</span></a></li>
+<li><a data-toc-link href="#skills"><span class="toc-num">05</span><span>Built-in Skills</span></a></li>
+<li><a data-toc-link href="#decision-model"><span class="toc-num">06</span><span>Decision Model &amp; Slots</span></a></li>
+<li><a data-toc-link href="#providers"><span class="toc-num">07</span><span>Providers &amp; Local GPU</span></a></li>
+<li><a data-toc-link href="#harnesses"><span class="toc-num">08</span><span>Harnesses</span></a></li>
+<li><a data-toc-link href="#memory"><span class="toc-num">09</span><span>Codebase Memory</span></a></li>
+<li><a data-toc-link href="#guardrails"><span class="toc-num">10</span><span>Guardrails &amp; Security</span></a></li>
+<li><a data-toc-link href="#cli"><span class="toc-num">11</span><span>CLI Reference</span></a></li>
+<li><a data-toc-link href="#community"><span class="toc-num">12</span><span>Community</span></a></li>
+</ol>
+</nav>
+<details class="jump" id="docs-jump">
+<summary>Jump to section</summary>
+<ol class="toc-list">
+<li><a data-toc-link href="#overview"><span class="toc-num">01</span><span>Overview &amp; Architecture</span></a></li>
+<li><a data-toc-link href="#install"><span class="toc-num">02</span><span>Install &amp; Quickstart</span></a></li>
+<li><a data-toc-link href="#lifecycle"><span class="toc-num">03</span><span>6-Phase Lifecycle</span></a></li>
+<li><a data-toc-link href="#agents"><span class="toc-num">04</span><span>Specialist Agents</span></a></li>
+<li><a data-toc-link href="#skills"><span class="toc-num">05</span><span>Built-in Skills</span></a></li>
+<li><a data-toc-link href="#decision-model"><span class="toc-num">06</span><span>Decision Model &amp; Slots</span></a></li>
+<li><a data-toc-link href="#providers"><span class="toc-num">07</span><span>Providers &amp; Local GPU</span></a></li>
+<li><a data-toc-link href="#harnesses"><span class="toc-num">08</span><span>Harnesses</span></a></li>
+<li><a data-toc-link href="#memory"><span class="toc-num">09</span><span>Codebase Memory</span></a></li>
+<li><a data-toc-link href="#guardrails"><span class="toc-num">10</span><span>Guardrails &amp; Security</span></a></li>
+<li><a data-toc-link href="#cli"><span class="toc-num">11</span><span>CLI Reference</span></a></li>
+<li><a data-toc-link href="#community"><span class="toc-num">12</span><span>Community</span></a></li>
+</ol>
+</details>
+</aside>
+
+<div class="docs-main">
+<p class="empty" id="docs-empty" hidden>No section matches that filter.<br><button class="btn btn--sm btn--ghost" type="button" id="docs-clear">Clear filter</button></p>
+
+<section class="doc-section" id="overview">
+<p class="eyebrow">01 · Overview</p>
+<h2>Overview &amp; Architecture</h2>
+<p class="lede">IgniteRail maps the AI subscriptions, multi-model gateways, and optional local GPU you already own onto <strong>11 specialist engineering agents</strong> and one explicit <strong>Decision Model</strong>. It syncs skills and agent definitions into <strong>31 harnesses</strong> plus custom paths with SHA-256 drift detection, enforces cross-family review and optional GPU Quiet Hours, and writes one-page <code>STATE.md</code> handoffs.</p>
+
+<div class="facts">
+<div class="fact"><span class="fact-n">11</span><span class="fact-l">specialist agents</span></div>
+<div class="fact"><span class="fact-n">10</span><span class="fact-l">model slots</span></div>
+<div class="fact"><span class="fact-n">6</span><span class="fact-l">lifecycle phases</span></div>
+<div class="fact"><span class="fact-n">31</span><span class="fact-l">built-in harnesses</span></div>
+<div class="fact"><span class="fact-n">9</span><span class="fact-l">built-in skills</span></div>
+<div class="fact"><span class="fact-n">14</span><span class="fact-l">CLI commands</span></div>
+</div>
+
+<h3>How a task becomes a model call</h3>
+<p class="tight">Agents never hard-code a model. A task reaches a concrete model through four hops, and every hop is inspectable from the CLI.</p>
+<div class="flow" role="list" aria-label="Routing pipeline from task to model">
+<div class="flow-step" role="listitem"><p class="flow-k">1 · Task</p><p class="flow-t">“Add a rate-limited webhook endpoint”</p></div>
+<p class="flow-arrow" aria-hidden="true">→</p>
+<div class="flow-step" role="listitem"><p class="flow-k">2 · Specialist agent</p><p class="flow-t"><code>igniterail__backend-architect</code></p></div>
+<p class="flow-arrow" aria-hidden="true">→</p>
+<div class="flow-step" role="listitem"><p class="flow-k">3 · Model slot</p><p class="flow-t">Backend (<code>specialists.backend</code>)</p></div>
+<p class="flow-arrow" aria-hidden="true">→</p>
+<div class="flow-step" role="listitem"><p class="flow-k">4 · Concrete model</p><p class="flow-t"><code>gpt-6.2-sol</code> via OpenAI / Codex</p></div>
+</div>
+<div class="rail">
+<p class="rail-t">Guardrails wrap every dispatch</p>
+<ul class="rail-list">
+<li>GPU Quiet Hours (optional, off by default)</li>
+<li>Cross-family independence on the exact git SHA</li>
+<li>2-strike escalation</li>
+<li>25-turn thread budget</li>
+</ul>
+</div>
+
+<h3>Local-first by construction</h3>
+<ul class="bullets">
+<li><strong>Python 3.11+ and the standard library only.</strong> <code>pyproject.toml</code> declares zero runtime dependencies, so there is nothing to audit and nothing to break on upgrade.</li>
+<li><strong>Zero third-party packages, zero accounts, zero telemetry.</strong> The CLI runs on your machine; no phone-home is required to use the kit.</li>
+<li><strong>100% free during launch</strong> — every feature is unlocked. You bring the model access you already pay for.</li>
+<li><strong>Works offline for orientation.</strong> The memory index, guardrail checks, and handoff writer are plain local files.</li>
+</ul>
+
+<h3>What ships in the box</h3>
+<div class="grid-2">
+<div class="card"><h4>Skills &amp; agent specs</h4><p>Nine managed skills plus eleven <code>agents/*.md</code> specs compile into native artifacts for each enabled harness — Markdown or TOML agent files, instruction blocks, and the <code>/igniterail</code> command.</p></div>
+<div class="card"><h4>Guardrail engines</h4><p><code>check-gpu</code> evaluates the optional quiet window in your IANA timezone; <code>check-review</code> resolves model families and proves reviewer independence on the delivered SHA.</p></div>
+<div class="card"><h4>Local memory</h4><p>A repository index under <code>.igniterail/memory/</code> ranks symbols, paths, headings, docstrings, and recorded decisions so specialists start from a brief instead of a full re-read.</p></div>
+<div class="card"><h4>Configurator &amp; chart</h4><p>The browser configurator writes a <code>manifest.json</code>; <code>igniterail chart</code> renders the roster and Decision Model as standalone HTML.</p></div>
+</div>
+
+<div class="cta-row">
+<a class="btn btn--primary" href="./">Open the interactive configurator →</a>
+<a class="btn btn--ghost" href="#install">Install &amp; quickstart</a>
+</div>
+</section>
+
+<section class="doc-section" id="install">
+<p class="eyebrow">02 · Install</p>
+<h2>Install &amp; Quickstart</h2>
+<p class="lede">Install on Windows, macOS, or Linux with Python 3.11+ and Git. The kit is a standard Python package with an <code>igniterail</code> console script.</p>
+
+<h3>Install the CLI</h3>
+<div class="code-block">
+<div class="code-head"><span>pip</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+<pre><code>pip install git+https://github.com/Alpha-Ranch/igniterail.git</code></pre>
+</div>
+<div class="code-block">
+<div class="code-head"><span>isolated installs — pipx / uv tool</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+<pre><code>pipx install git+https://github.com/Alpha-Ranch/igniterail.git
+uv tool install git+https://github.com/Alpha-Ranch/igniterail.git</code></pre>
+</div>
+<p class="tight">From a local checkout you do not need to install anything — the <code>bin/</code> shims run the package in place:</p>
+<div class="code-block">
+<div class="code-head"><span>local checkout shims</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+<pre><code>.\bin\igniterail.cmd --help          # Windows
+./bin/igniterail --help              # macOS / Linux
+python -m igniterail --help          # any platform, Python 3.11+</code></pre>
+</div>
+
+<h3>Apply a manifest</h3>
+<p class="tight">Download a <code>manifest.json</code> from the <a href="./" style="color:var(--cyan)">interactive configurator</a> and apply it from the directory where you saved it. <code>apply</code> writes the local overlay and runs the same harness sync as <code>igniterail sync</code> unless you pass <code>--no-sync</code>.</p>
+<div class="code-block">
+<div class="code-head"><span>apply + verify</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+<pre><code>igniterail apply ./manifest.json
+igniterail sync --manifest ./manifest.json --dry-run
+igniterail doctor --manifest ./manifest.json --json</code></pre>
+</div>
+
+<h3>Or build one with the wizard</h3>
+<p class="tight">The interactive Intake Wizard asks which harnesses you run, which subscriptions and gateways you hold, whether you have a local GPU, and whether to enable GPU Quiet Hours — then prints the rationale and writes a <code>manifest.json</code> when you give it a path.</p>
+<div class="code-block">
+<div class="code-head"><span>interactive wizard</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+<pre><code>igniterail wizard</code></pre>
+</div>
+
+<h3>Run the workflow in your harness</h3>
+<p class="tight">Sync installs the managed workflow into every enabled harness. Claude and OpenCode also receive the <code>/igniterail</code> command, which runs the requested task as <code>igniterail__conductor</code> across all six phases.</p>
+<div class="code-block">
+<div class="code-head"><span>in your agent harness</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+<pre><code>/igniterail</code></pre>
+</div>
+<div class="code-block">
+<div class="code-head"><span>preview a sync before writing</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+<pre><code>igniterail sync --dry-run</code></pre>
+</div>
+
+<h3>Uninstall</h3>
+<p class="tight">Remove the CLI with the tool that installed it. Synced skill copies stay in each harness directory until you delete them; <code>igniterail doctor</code> reports the drift while the package is still present.</p>
+<div class="code-block">
+<div class="code-head"><span>uninstall</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+<pre><code>pip uninstall igniterail
+pipx uninstall igniterail
+uv tool uninstall igniterail</code></pre>
+</div>
+<div class="callout callout--emerald">
+<p><strong>First run checklist:</strong> <code>igniterail memory status</code> → <code>igniterail apply ./manifest.json</code> → <code>igniterail doctor --json</code> → <code>igniterail route "your task"</code>.</p>
+</div>
+</section>
+
+<section class="doc-section" id="lifecycle">
+<p class="eyebrow">03 · Lifecycle</p>
+<h2>The 6-Phase Lifecycle</h2>
+<p class="lede">Every build moves through six phases in order. Each phase has an owner and an exit gate; a failed gate returns work to the phase that can fix it.</p>
+
+<div class="table-wrap">
+<table class="docs-table">
+<thead><tr><th>#</th><th>Phase</th><th>Owner</th><th>Exit gate</th></tr></thead>
+<tbody>
+<tr data-filter-item><td class="num">01</td><td><strong>Orient</strong></td><td class="mono">context-engineer</td><td>SHA-stamped repo map and a brief of 40 lines or fewer.</td></tr>
+<tr data-filter-item><td class="num">02</td><td><strong>Spec</strong></td><td class="mono">conductor + test-engineer</td><td>Acceptance criteria are executable · <strong>human approves</strong>.</td></tr>
+<tr data-filter-item><td class="num">03</td><td><strong>Architecture</strong></td><td class="mono">conductor + relevant architects</td><td>File boundaries, interfaces, failure strategy · <strong>human approves</strong>.</td></tr>
+<tr data-filter-item><td class="num">04</td><td><strong>Parallel Build</strong></td><td class="mono">specialists, dispatched by conductor</td><td>Every slice returns: files, exact SHA, passing test command.</td></tr>
+<tr data-filter-item><td class="num">05</td><td><strong>Verify &amp; Cross-Family Review</strong></td><td class="mono">test-engineer → security-engineer → code-reviewer</td><td>QA <code>PASS</code>, security <code>PASS</code>, review <code>GO</code> — all on the same SHA.</td></tr>
+<tr data-filter-item><td class="num">06</td><td><strong>Human Release</strong></td><td class="mono">a human</td><td>Explicit human approval. No agent holds this gate.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Rules that hold across phases</h3>
+<ul class="bullets">
+<li><strong>Phases do not skip.</strong> A failed gate returns to the phase that can fix it; any code change in 05 sends the candidate back through all of 05.</li>
+<li><strong>Slices in 04 never share a file.</strong> The conductor issues a per-slice allow-list, and a worker that needs a file it does not own stops and reports.</li>
+<li><strong>Returns are 15 lines or fewer:</strong> files changed, exact git SHA, test output, blockers.</li>
+<li><strong>Tools first.</strong> If a linter, test runner, or script can answer, no model runs.</li>
+<li><strong>One correction round.</strong> Allow a single retry after the first model-caused failure; a second failure escalates under the 2-strike rule.</li>
+<li><strong>Specification and environment faults are not strikes.</strong> Fix those directly.</li>
+</ul>
+
+<h3>Phase preflight commands</h3>
+<div class="code-block">
+<div class="code-head"><span>01 Orient → 05 Verify</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+<pre><code>igniterail memory status                 # exit 0 fresh, 2 stale or missing
+igniterail route "add a webhook endpoint"
+igniterail decision-model
+igniterail check-gpu --at 2026-01-05T14:00:00-05:00 --active 0
+igniterail check-review --authors opencode-go/minimax-m4 --reviewers gemini-4-carbon</code></pre>
+</div>
+</section>
+<section class="doc-section" id="agents">
+<p class="eyebrow">04 · Agents</p>
+<h2>All 11 Specialist Agents</h2>
+<p class="lede">Each agent ships as a spec in <code>agents/</code> and compiles to a native agent named <code>igniterail__&lt;slug&gt;</code> in the harnesses that support native agents. An agent declares a <strong>default slot</strong>, never a model — the wizard fills slots from the subscriptions you actually hold.</p>
+
+<div class="table-wrap">
+<table class="docs-table">
+<thead><tr><th>Agent</th><th>Phase</th><th>Default slot</th><th>Shipped model · family</th><th>Triggers</th></tr></thead>
+<tbody>
+<tr data-filter-item><td><strong>Conductor</strong><br><code>igniterail__conductor</code></td><td>01–06 (owns the whole lifecycle)</td><td class="mono">lead</td><td class="mono">gemini-4-neon · google</td><td>scope, acceptance criteria</td></tr>
+<tr data-filter-item><td><strong>Context Engineer</strong><br><code>igniterail__context-engineer</code></td><td>01 Orient (and on demand in every phase)</td><td class="mono">specialists.discovery</td><td class="mono">gemini-helium · google</td><td>repository mapping, constraints</td></tr>
+<tr data-filter-item><td><strong>Backend Architect</strong><br><code>igniterail__backend-architect</code></td><td>03 Architecture, 04 Parallel Build</td><td class="mono">specialists.backend</td><td class="mono">gpt-6.3-astra · openai</td><td>API contracts, service boundaries</td></tr>
+<tr data-filter-item><td><strong>Frontend Engineer</strong><br><code>igniterail__frontend-engineer</code></td><td>03 Architecture, 04 Parallel Build</td><td class="mono">specialists.frontend</td><td class="mono">opencode-go/minimax-m4 · minimax</td><td>components, accessibility</td></tr>
+<tr data-filter-item><td><strong>Data Engineer</strong><br><code>igniterail__data-engineer</code></td><td>03 Architecture, 04 Parallel Build</td><td class="mono">specialists.backend</td><td class="mono">gpt-6.2-sol · openai</td><td>schemas, migrations</td></tr>
+<tr data-filter-item><td><strong>Test Engineer</strong><br><code>igniterail__test-engineer</code></td><td>02 Spec, 04 Parallel Build, 05 Verify</td><td class="mono">verification.qa</td><td class="mono">gemini-helium · google</td><td>regressions, browser tests</td></tr>
+<tr data-filter-item><td><strong>Infra/DevOps Engineer</strong><br><code>igniterail__infra-devops-engineer</code></td><td>04 Parallel Build, 05 Verify, 06 Human Release (prepares only)</td><td class="mono">routine_workers</td><td class="mono">opencode-go/deepseek-v4.1-flash · deepseek</td><td>CI/CD, scheduled jobs</td></tr>
+<tr data-filter-item><td><strong>Security Engineer</strong><br><code>igniterail__security-engineer</code></td><td>03 Architecture, 05 Verify (hard gate)</td><td class="mono">review</td><td class="mono">gemini-4-carbon · google</td><td>threat modeling, security checks</td></tr>
+<tr data-filter-item><td><strong>Code Reviewer</strong><br><code>igniterail__code-reviewer</code></td><td>05 Verify &amp; Cross-Family Review</td><td class="mono">verification.independent_review</td><td class="mono">gemini-4-carbon · google</td><td>independent review, release gate</td></tr>
+<tr data-filter-item><td><strong>Debugger</strong><br><code>igniterail__debugger</code></td><td>Any phase (interrupt-driven)</td><td class="mono">specialists.backend</td><td class="mono">gpt-6.2-sol · openai<br>escalation: claude-opus-5-6</td><td>failed tests, incidents</td></tr>
+<tr data-filter-item><td><strong>Performance/Observability Engineer</strong><br><code>igniterail__perf-observability-engineer</code></td><td>03 Architecture, 05 Verify, post-release</td><td class="mono">routine_workers</td><td class="mono">local/Qwen4-35B-A3B · qwen</td><td>profiling, telemetry</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Dispatch and inspection</h3>
+<p class="tight">The manifest keys agents with underscores (<code>context_engineer</code>); the dispatched agent names use the hyphenated slug (<code>igniterail__context-engineer</code>). Use <code>route</code> to ask the Decision Model which specialist owns a task, and <code>agents</code> to print the live bindings.</p>
+<div class="code-block">
+<div class="code-head"><span>route + roster</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+<pre><code>igniterail route "add a rate-limited webhook endpoint"
+igniterail route "review the release candidate" --json
+igniterail agents
+igniterail agents --json</code></pre>
+</div>
+
+<div class="grid-2">
+<div class="card card--cyan"><h4>Read-only specialists</h4><p>On Codex, <code>context-engineer</code>, <code>code-reviewer</code>, and <code>security-engineer</code> compile with <code>sandbox_mode = "read-only"</code>; the other eight get <code>workspace-write</code>.</p></div>
+<div class="card card--indigo"><h4>Cross-family reviewer</h4><p><code>code_reviewer</code> is flagged <code>cross_family: true</code> in the manifest. Its family must differ from every author and, for safety-critical work, every designer.</p></div>
+</div>
+</section>
+
+<section class="doc-section" id="skills">
+<p class="eyebrow">05 · Skills</p>
+<h2>All 9 Built-in Skills</h2>
+<p class="lede">Skills are the workflow layer: the conductor reads them, the CLI enforces them, and sync installs them into every enabled harness. Nine skills ship in <code>skills/</code>.</p>
+
+<div class="table-wrap">
+<table class="docs-table">
+<thead><tr><th>Skill</th><th>What it does</th><th>Reach for it when</th></tr></thead>
+<tbody>
+<tr data-filter-item><td class="mono">igniterail</td><td>Run IgniteRail's six-phase engineering workflow with specialist routing, verification, and human release approval.</td><td>Starting any build; it is the entry point the <code>/igniterail</code> command runs.</td></tr>
+<tr data-filter-item><td class="mono">ignite-lead</td><td>Thin-lead orchestration — Gemini 4 Neon owns architecture, specs, parallel delegation, and final integration without burning quota on grunt work.</td><td>You need one lead thread to own a build from spec to verified candidate.</td></tr>
+<tr data-filter-item><td class="mono">ignite-plan</td><td>Frame a bounded engineering brief with file ownership, interfaces, acceptance tests, and explicit worker assignments before writing code.</td><td>Before dispatching any builder — it produces the 10-line build frame.</td></tr>
+<tr data-filter-item><td class="mono">ignite-build</td><td>Dispatch parallel implementation slices across MiniMax M4, Codex Sol, Gemini Helium, and OpenCode Go flat-rate / local GPU workers.</td><td>Phase 04, when independent slices can run at once.</td></tr>
+<tr data-filter-item><td class="mono">ignite-verify</td><td>Run verification — deterministic tests, Gemini Helium QA, and cross-family independent review on the exact integrated revision.</td><td>Phase 05, on one candidate at its exact SHA.</td></tr>
+<tr data-filter-item><td class="mono">ignite-agents</td><td>Find the IgniteRail specialist for each engineering phase and task.</td><td>Choosing which <code>igniterail__*</code> agent owns a slice.</td></tr>
+<tr data-filter-item><td class="mono">ignite-memory</td><td>Build and query the local repository index before broad source exploration.</td><td>Phase 01 orientation, and before any broad read or search.</td></tr>
+<tr data-filter-item><td class="mono">ignite-handoff</td><td>Compress a lead thread into a 1-page <code>STATE.md</code> at ~25 turns to eliminate quadratic context replay and start a fresh thread cleanly.</td><td>A thread passes ~25 turns or a milestone closes.</td></tr>
+<tr data-filter-item><td class="mono">ignite-audit</td><td>Run an adversarial codebase speed, slop, test-quality, and CI audit with cross-family Finder-vs-Defender verification, measured before/after metrics, and human approval gates.</td><td>You want measured wins instead of opinions about performance, tests, or CI.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Spotlight: <code>ignite-audit</code></h3>
+<p class="tight">The audit skill runs one mode at a time, or the requested modes in sequence, and applies six ground rules to every mode.</p>
+
+<h4>Ground rules</h4>
+<ol class="steps">
+<li data-filter-item><strong>Branches and PRs.</strong> Use a branch or worktree for each change and open a PR for review. Never push directly to <code>main</code>.</li>
+<li data-filter-item><strong>No number, no theory.</strong> Every performance, cost, test, or CI PR needs measured before/after metrics. Record the revisions, workload, environment, sample count, units, and commands so both measurements can be repeated under comparable conditions.</li>
+<li data-filter-item><strong>Cross-family Finder vs. Defender.</strong> Assign every candidate finding or optimization to a Defender from a different model family than the Finder, and check eligibility with <code>igniterail check-review --authors &lt;finder-model&gt; --reviewers &lt;defender-model&gt; --safety-critical</code> — include other authors and any designers when checking the proposed change. The Defender's job is to prove the code or test is needed, or that the optimization is flawed, using evidence from config files, entry points, build scripts, packaging hooks, dynamic imports, external callers, and the last 30 days of failure history. Only candidates that survive the challenge advance; hold when no eligible Defender is available or necessary evidence is missing.</li>
+<li data-filter-item><strong>Human approval wall.</strong> Get explicit human approval before deleting code, tests, or data, closing PRs or issues, or merging changes to authentication, billing, or migrations.</li>
+<li data-filter-item><strong>Stop rule and handoffs.</strong> Stop iterative optimization after two consecutive rounds yield no verified wins. Around 25 turns, use <code>igniterail handoff --project &lt;project&gt; --goal &lt;goal&gt; --out STATE.md</code> to preserve the baseline, decisions, pending candidates, and next step.</li>
+<li data-filter-item><strong>Specialist and quota routing.</strong> Run <code>igniterail memory status</code> before broad reads and use the memory index to locate entry points. Route file and history scans to <code>igniterail__context-engineer</code>, profiling to <code>igniterail__perf-observability-engineer</code>, service and data-path investigations to <code>igniterail__backend-architect</code>, CI investigations to <code>igniterail__infra-devops-engineer</code>, and Defender challenges to <code>igniterail__code-reviewer</code>. Use a local GPU worker only after <code>igniterail check-gpu --active &lt;active-workers&gt;</code> returns exit code 0.</li>
+</ol>
+
+<h4>Audit modes</h4>
+<div class="table-wrap">
+<table class="docs-table">
+<thead><tr><th>#</th><th>Mode</th><th>What it measures</th><th>Gate</th></tr></thead>
+<tbody>
+<tr data-filter-item><td class="num">01</td><td><strong>Agent History Retention</strong></td><td>Transcript retention settings across installed harnesses; target at least 180 days. Show current settings, gaps or unsupported settings, and proposed config diffs.</td><td>Wait for explicit approval before editing configs.</td></tr>
+<tr data-filter-item><td class="num">02</td><td><strong>Compute Bottlenecks</strong> <span class="chip chip--cyan">COMPUTE WINS</span></td><td>CPU, RAM, and other compute stalls across codebase and workflow operations, found in agent session history and reproduced with representative inputs.</td><td>Rank small PRs by measured win; label each risk low, medium, or high.</td></tr>
+<tr data-filter-item><td class="num">03</td><td><strong>Slow Tool Calls</strong> <span class="chip chip--cyan">TOOL CALL WINS</span></td><td>Time spent in slow tool calls and waiting for them, ranked by cumulative time and frequency.</td><td>Target 10x faster agent tooling; open ranked PRs with observed gains and the workloads used to measure them.</td></tr>
+<tr data-filter-item><td class="num">04</td><td><strong>Measured 10x Perf Hunt</strong> <span class="chip chip--indigo">10WH</span></td><td>Startup, rendering, network, database, memory, and background jobs — repeated under degraded conditions including large datasets, slow networks, constrained devices, and dropped connections.</td><td>One PR on a branch or worktree per verified win.</td></tr>
+<tr data-filter-item><td class="num">05</td><td><strong>History to Evals</strong></td><td>Recurring real-world agent failures from session history, turned into a minimal reproducible eval that confirms the same failure. Record the baseline score, then iterate on skills, prompts, tools, or <code>AGENTS.md</code>.</td><td>Report the resulting score on the same eval.</td></tr>
+<tr data-filter-item><td class="num">06</td><td><strong>Slop Audit</strong> <span class="chip chip--amber">Report-only</span></td><td>Read every source and test file in full and record the files covered plus any access gaps. Look for tests that cannot fail, no-op wrappers, comments that repeat code, triplicated logic, unused legacy shims, and impossible branches. A cross-family Defender challenges every candidate, and duplicate findings merge so each affected line counts once.</td><td><strong>Zero code edits.</strong> Return a ranked report with file and line references, evidence, and Defender outcomes.</td></tr>
+<tr data-filter-item><td class="num">07</td><td><strong>Cost &amp; Wait-Time Trim</strong></td><td>Repeated database trips, over-fetching queries, missing caches, oversized payloads, noisy logs, and idle jobs. A cross-family Defender challenges every idea.</td><td>One small PR with before/after numbers per survivor; stop after two consecutive rounds with no verified wins.</td></tr>
+<tr data-filter-item><td class="num">08</td><td><strong>PR &amp; Issue Triage</strong> <span class="chip chip--amber">Approval-gated</span></td><td>Review open PRs and issues in parallel within host RAM and CPU budgets and API rate limits. <strong>Skip items a maintainer touched in the last seven days.</strong> Show totals and 20 examples, including the lowest-confidence cases — or all of them if fewer qualify.</td><td>Present three sample comments and the proposed closures for human approval, and <strong>wait for approval before closing anything</strong>.</td></tr>
+<tr data-filter-item><td class="num">09</td><td><strong>Test Suite Purge &amp; Faster CI</strong> <span class="chip chip--emerald">CI Win</span></td><td>Baseline suite runtime and ten runs to detect flakes; mine 30 days of CI and local failures. Tests that caught regressions are labeled <strong>PROTECTED</strong> and retained — a 30-day retention rule, not a suggestion. Flag gaps in failure history, then classify the rest <strong>KEEP</strong>, <strong>TRIM</strong>, or <strong>DELETE</strong>.</td><td>Cross-family Defender review <em>and</em> explicit human approval before deletion. Parallelize or optimize CI targeting a 2x to 4x speedup, and report measured before/after wall time, estimated 30-day savings using observed run volume, and risk.</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="callout callout--cyan">
+<p><strong>Audit preflight:</strong> <code>igniterail memory status</code> → <code>igniterail check-review --authors &lt;finder&gt; --reviewers &lt;defender&gt; --safety-critical</code> → <code>igniterail check-gpu --active &lt;n&gt;</code> before any local GPU worker.</p>
+</div>
+</section>
+
+<section class="doc-section" id="decision-model">
+<p class="eyebrow">06 · Decision Model</p>
+<h2>Decision Model, 10 Slots &amp; 4 Router Modes</h2>
+<p class="lede">The Decision Model answers three questions for any task: <strong>which agent</strong> does it, <strong>which model slot</strong> runs that agent, and <strong>which rules</strong> can stop it. The full specification lives in <a href="./DECISION_MODEL.md" style="color:var(--cyan)">DECISION_MODEL.md</a>.</p>
+
+<h3>The 10 model slots</h3>
+<p class="tight">Slots are resolved from your manifest, so the same rules hold whether you run one subscription or five. “Shipped default” is the bundled manifest; your wizard output replaces it.</p>
+<div class="table-wrap">
+<table class="docs-table">
+<thead><tr><th>Slot</th><th>Manifest key</th><th>Purpose</th><th>Shipped default</th></tr></thead>
+<tbody>
+<tr data-filter-item><td><strong>Lead</strong></td><td class="mono">lead</td><td>Diagnosis, architecture, dispatch, integration</td><td class="mono">gemini-4-neon</td></tr>
+<tr data-filter-item><td><strong>Sparring</strong></td><td class="mono">sparring</td><td>On-demand systems and security challenge</td><td class="mono">gpt-6.3-astra</td></tr>
+<tr data-filter-item><td><strong>Frontend</strong></td><td class="mono">specialists.frontend</td><td>UI, components, visual craft</td><td class="mono">opencode-go/minimax-m4</td></tr>
+<tr data-filter-item><td><strong>Backend</strong></td><td class="mono">specialists.backend</td><td>APIs, data, integration, debugging</td><td class="mono">gpt-6.2-sol</td></tr>
+<tr data-filter-item><td><strong>Discovery</strong></td><td class="mono">specialists.discovery</td><td>Repo maps, test prep, context briefs</td><td class="mono">gemini-helium</td></tr>
+<tr data-filter-item><td><strong>Routine</strong></td><td class="mono">routine_workers</td><td>Scripts, CI, refactors, scans</td><td class="mono">deterministic tools → opencode-go/deepseek-v4.1-flash</td></tr>
+<tr data-filter-item><td><strong>QA</strong></td><td class="mono">verification.qa</td><td>Functional, browser, regression tests</td><td class="mono">gemini-helium</td></tr>
+<tr data-filter-item><td><strong>Review</strong></td><td class="mono">verification.independent_review</td><td>Cross-family independent review</td><td class="mono">gemini-4-carbon</td></tr>
+<tr data-filter-item><td><strong>Reserve</strong></td><td class="mono">specialists.heavy_reserve</td><td>Escalation only, off by default</td><td class="mono">claude-fable-5-2 / claude-opus-5-6</td></tr>
+<tr data-filter-item><td><strong>Local</strong></td><td class="mono">routine_workers (capacity_pool: local-gpu)</td><td>Local coding, profiling &amp; bulk scans — available whenever enabled, with optional Quiet Hours</td><td class="mono">local/Qwen4-35B-A3B</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Task → agent → slot routing table</h3>
+<div class="table-wrap">
+<table class="docs-table">
+<thead><tr><th>Task type</th><th>Agent</th><th>Slot</th><th>Fallback</th></tr></thead>
+<tbody>
+<tr data-filter-item><td>Multi-phase build, planning, integration</td><td class="mono">conductor</td><td>Lead</td><td>Sparring</td></tr>
+<tr data-filter-item><td>Locate code, map dependencies, compress <code>STATE.md</code></td><td class="mono">context-engineer</td><td>Discovery</td><td>Routine</td></tr>
+<tr data-filter-item><td>API contract, service boundary, distributed flow</td><td class="mono">backend-architect</td><td>Backend</td><td>Sparring</td></tr>
+<tr data-filter-item><td>Backend module, adapter, integration</td><td class="mono">backend-architect</td><td>Backend</td><td>Routine (pro tier)</td></tr>
+<tr data-filter-item><td>Screen, component, layout, styling</td><td class="mono">frontend-engineer</td><td>Frontend</td><td>Routine (pro tier)</td></tr>
+<tr data-filter-item><td>Major UI or new product design</td><td class="mono">frontend-engineer + conductor</td><td>Sparring leads, Lead co-designs</td><td>Frontend</td></tr>
+<tr data-filter-item><td>Schema, migration, index, slow query</td><td class="mono">data-engineer</td><td>Backend</td><td>Sparring</td></tr>
+<tr data-filter-item><td>Pipeline, import/export, parser, reader</td><td class="mono">data-engineer</td><td>Backend</td><td>Routine (pro tier)</td></tr>
+<tr data-filter-item><td>Acceptance tests, test-first scaffolding</td><td class="mono">test-engineer</td><td>Discovery</td><td>Routine</td></tr>
+<tr data-filter-item><td>Functional, browser, mobile, regression QA</td><td class="mono">test-engineer</td><td>QA</td><td>Routine</td></tr>
+<tr data-filter-item><td>CI/CD, container, deploy or sync script</td><td class="mono">infra-devops-engineer</td><td>Routine</td><td>Backend</td></tr>
+<tr data-filter-item><td>Recurring scheduled job</td><td class="mono">infra-devops-engineer</td><td>Routine (cloud during Quiet Hours, Local otherwise)</td><td>— never Lead</td></tr>
+<tr data-filter-item><td>Threat model, auth, secrets, untrusted input</td><td class="mono">security-engineer</td><td>Sparring</td><td>Reserve</td></tr>
+<tr data-filter-item><td>Release-wall security gate</td><td class="mono">security-engineer</td><td>Sparring or Review (must differ from author family)</td><td>Reserve</td></tr>
+<tr data-filter-item><td>Independent review of UI, safety-critical, release</td><td class="mono">code-reviewer</td><td>Review</td><td>Any slot passing the family check</td></tr>
+<tr data-filter-item><td>Bug, failing test, log spike</td><td class="mono">debugger</td><td>Backend</td><td>Reserve after 2 strikes</td></tr>
+<tr data-filter-item><td>Complex refactor across modules</td><td class="mono">backend-architect</td><td>Backend</td><td>Reserve after 2 strikes</td></tr>
+<tr data-filter-item><td>Mechanical refactor, rename, boilerplate</td><td class="mono">infra-devops-engineer</td><td>Routine</td><td>Local (outside Quiet Hours)</td></tr>
+<tr data-filter-item><td>Profiling, load test, SLO, instrumentation</td><td class="mono">perf-observability-engineer</td><td>Routine</td><td>Backend</td></tr>
+<tr data-filter-item><td>Bulk log scan, batch analysis</td><td class="mono">perf-observability-engineer</td><td>Local (outside Quiet Hours)</td><td>Routine (cloud)</td></tr>
+</tbody>
+</table>
+</div>
+<p class="tight"><strong>Selection order when several slots qualify:</strong> deterministic tool → lowest-cost qualified slot → specialist slot → sparring → reserve. Move up only on evidence — a failed attempt, a safety flag, real uncertainty — never by default.</p>
+
+<h3>The 4 router modes</h3>
+<p class="tight"><code>igniterail route</code> selects a specialist. Which mechanism decides is set by <code>decision_model.router</code> (or <code>--router-mode</code> on <code>recommend</code>).</p>
+<div class="table-wrap">
+<table class="docs-table">
+<thead><tr><th>Mode</th><th>Routing behavior</th></tr></thead>
+<tbody>
+<tr data-filter-item><td class="mono">deterministic</td><td>The CLI selects a specialist with built-in task rules. <strong>This is the default</strong> and needs no endpoint, no key, and no GPU.</td></tr>
+<tr data-filter-item><td class="mono">subscription</td><td>The selected model runs inside the harness in Phase 01. The CLI reports the configured model and pool and uses the deterministic baseline.</td></tr>
+<tr data-filter-item><td class="mono">openai</td><td>The CLI sends the task and specialist criteria to an OpenAI-compatible chat completions endpoint. Local endpoints require GPU admission; cloud endpoints remain available during GPU Quiet Hours and can serve as configured fallbacks when a local endpoint is blocked.</td></tr>
+<tr data-filter-item><td class="mono">systemone</td><td>The CLI sends the task and specialist criteria to the dedicated SystemOne decision server. Every SystemOne endpoint requires GPU admission. Enabled legacy configurations with a SystemOne endpoint keep working without explicit mode or protocol fields.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h4>HTTP router configuration</h4>
+<ul class="bullets">
+<li><strong>Never put a key in the manifest or on the command line.</strong> Use <code>--router-api-key-env ROUTER_API_KEY</code> to name an environment variable, and set its value in the environment the CLI runs from.</li>
+<li><strong>Defaults:</strong> <code>openai</code> → <code>http://127.0.0.1:11434/v1/chat/completions</code> with model <code>qwen3:8b</code>; <code>systemone</code> → <code>http://127.0.0.1:8085/v1/systemone</code> with model <code>nemotron-3.5-decision-8b</code>. Timeout <code>6.0</code> s, minimum confidence <code>0.55</code>.</li>
+<li><strong>Deterministic fallback</strong> is used whenever no configured endpoint can be reached, the response is invalid, or confidence falls below the threshold.</li>
+<li><strong>Applying a manifest with a disabled CLI router preserves an enabled private router by default.</strong> Pass <code>igniterail apply &lt;manifest&gt; --overwrite-router</code> to replace it.</li>
+<li><strong>Choose an endpoint trusted to receive engineering task descriptions.</strong></li>
+</ul>
+<div class="code-block">
+<div class="code-head"><span>router configuration</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+<pre><code>igniterail recommend --opencode-go 20 --local-gpu \
+  --router-mode openai \
+  --router-model qwen3:8b \
+  --router-endpoint http://127.0.0.1:11434/v1/chat/completions \
+  --router-api-key-env ROUTER_API_KEY \
+  --router-min-confidence 0.55 --router-timeout 6.0 \
+  --out manifest.json
+
+igniterail route "harden the auth middleware" --json
+igniterail decision-model --json</code></pre>
+</div>
+
+<h3>Paid flat-rate policy</h3>
+<ul class="bullets bullets--amber">
+<li><strong>OpenCode Go is a paid flat-rate subscription pool.</strong> It is not a free tier. Pool labels read <code>OpenCode Go (flat-rate)</code> — never a zero-cost label, never “free.” Marginal cost per task is low inside your quota; the subscription is a real monthly cost and the quota is finite.</li>
+<li><strong>Never route to <code>-free</code> model variants.</strong> Any model ID ending in <code>-free</code> is rate-limited and unsuitable for a build pipeline: a throttled worker stalls a parallel slice and the conductor waits on it. The router must reject them, and the recommender raises an error if you ask for one.</li>
+<li><strong>Budget it like any pool.</strong> Flat-rate workers are the default for routine slices because they are predictable, not because they are costless. Respect <code>guardrails.concurrency.max_per_provider</code>.</li>
+<li><strong>Local GPU is not free either.</strong> It costs power and it is exclusive — at most one local worker at a time.</li>
+</ul>
+</section>
+<section class="doc-section" id="providers">
+<p class="eyebrow">07 · Providers</p>
+<h2>Subscriptions, Multi-Model Gateways &amp; Local GPU</h2>
+<p class="lede">IgniteRail does not sell model access. It reads the plans, gateways, and runtimes you already hold and fills each slot from them. Model plans, gateways, and cloud accounts are purchased separately from their providers.</p>
+
+<h3>Direct subscription plans</h3>
+<div class="table-wrap">
+<table class="docs-table">
+<thead><tr><th>Provider</th><th>Tiers accepted by the wizard</th><th>Models it unlocks</th><th>Flag</th></tr></thead>
+<tbody>
+<tr data-filter-item><td><strong>Gemini</strong></td><td class="mono">$20 · $200</td><td class="mono">gemini-4-neon, gemini-helium, gemini-4-carbon, gemini-4-hydrogen</td><td class="mono">--gemini {20,200}</td></tr>
+<tr data-filter-item><td><strong>OpenAI / Codex</strong></td><td class="mono">$20 · $200</td><td class="mono">gpt-6.3-astra, gpt-6.2-sol, gpt-6.1-terra</td><td class="mono">--codex {20,200}</td></tr>
+<tr data-filter-item><td><strong>Claude</strong></td><td class="mono">$20 · $100 · $200</td><td class="mono">claude-opus-5-6, claude-fable-5-2, claude-sonnet-5-6, claude-haiku-5-5</td><td class="mono">--claude {20,100,200}</td></tr>
+<tr data-filter-item><td><strong>xAI Grok / X Subscription</strong></td><td class="mono">Plus $8 · Premium $30 · Super $100 · Ultra $200 · legacy Heavy $300</td><td class="mono">grok-4.7</td><td class="mono">--grok {8,30,100,200,300}</td></tr>
+<tr data-filter-item><td><strong>OpenCode Go</strong> <span class="chip chip--amber">paid flat-rate</span></td><td class="mono">Go $10 · Teams $20 · Go Plus $40</td><td class="mono">41 paid flat-rate models (listed below)</td><td class="mono">--opencode-go [{10,20,40}]</td></tr>
+</tbody>
+</table>
+</div>
+
+<h4>xAI Grok / X Subscription</h4>
+<p class="tight">All five paid tiers are first-class in the wizard and in <code>recommend</code>: <strong>Plus $8</strong>, <strong>Premium $30</strong>, <strong>Super $100</strong>, <strong>Ultra $200</strong>, and the legacy <strong>Heavy $300</strong> tier. A selected tier routes <code>grok-4.7</code> as a candidate for lead, sparring, discovery, QA, review, and backend slots. Official plan and build pages: <a href="https://grok.com/plans" target="_blank" rel="noopener noreferrer" style="color:var(--cyan)">grok.com/plans ↗</a> and <a href="https://grok.com/build" target="_blank" rel="noopener noreferrer" style="color:var(--cyan)">grok.com/build ↗</a>.</p>
+<div class="code-block">
+<div class="code-head"><span>select a Grok tier</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+<pre><code>igniterail recommend --harnesses opencode --grok 8   --out manifest.json
+igniterail recommend --harnesses opencode --grok 30  --out manifest.json
+igniterail recommend --harnesses opencode --grok 100 --out manifest.json
+igniterail recommend --harnesses opencode --grok 200 --out manifest.json
+igniterail recommend --harnesses opencode --grok 300 --out manifest.json   # legacy Heavy</code></pre>
+</div>
+
+<h4>OpenCode Go — 41 paid flat-rate models</h4>
+<p class="tight">OpenCode Go is a <strong>paid flat-rate subscription pool</strong>, labeled honestly everywhere: the pool label reads <code>OpenCode Go (flat-rate)</code>. There are no <code>-free</code> models in the pipeline — the recommender rejects any model ID ending in <code>-free</code>. A bare <code>--opencode-go</code> means the <strong>Go $10</strong> tier; pass <code>20</code> for <strong>Teams $20</strong> or <code>40</code> for <strong>Go Plus $40</strong>.</p>
+<div class="code-block">
+<div class="code-head"><span>the 41 models an OpenCode Go tier unlocks</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+<pre><code>opencode-go/deepseek-v4-pro            opencode-go/glm-5.4
+opencode-go/deepseek-v4.1-flash        opencode-go/kimi-k3.1-pro
+opencode-go/minimax-m4                 opencode-go/grok-4.7
+opencode-go/minimax-m3.1-flash         opencode-go/gemini-4-argon
+opencode-go/qwen4-max                  opencode-go/claude-haiku-5-5
+
+opencode-go/gpt-6-luna                 opencode-go/gpt-5.6-luna
+opencode-go/deepseek-v4.1-flash-fast   opencode-go/minimax-m3
+opencode-go/qwen3.8-max                opencode-go/qwen3.8-flash
+opencode-go/qwen3.7-plus               opencode-go/glm-5.3
+opencode-go/glm-5.3-fast               opencode-go/glm-5.3-flash
+opencode-go/glm-5.2                    opencode-go/kimi-k3.1-pro-fast
+opencode-go/kimi-k3                    opencode-go/kimi-k3.2-flash
+opencode-go/kimi-k2.7-code             opencode-go/hy4
+opencode-go/hy4-flash                  opencode-go/hy4-preview
+opencode-go/hy3                        opencode-go/mimo-v2.6-pro
+opencode-go/mimo-v2.6-flash            opencode-go/step-5
+opencode-go/step-5-preview             opencode-go/longcat-2.5
+opencode-go/longcat-2.0                opencode-go/subq-savant-1.5
+opencode-go/subq-savant-1.4            opencode-go/muse-ember-1.1
+opencode-go/muse-spark-1.3-contributor opencode-go/muse-spark-1.2-contributor
+opencode-go/beam-contributor</code></pre>
+</div>
+
+<h3>Gateways, editor bundles &amp; enterprise cloud</h3>
+<div class="table-wrap">
+<table class="docs-table">
+<thead><tr><th>Pool</th><th>Flag</th><th>What it covers</th></tr></thead>
+<tbody>
+<tr data-filter-item><td><strong>OpenRouter</strong></td><td class="mono">--openrouter</td><td>Multi-model gateway; unlocks the open pool models by bare model ID.</td></tr>
+<tr data-filter-item><td><strong>GitHub Copilot</strong></td><td class="mono">--copilot</td><td>Editor bundle: gpt-6.2-sol, claude-sonnet-5-6, gemini-helium, gemini-4-hydrogen.</td></tr>
+<tr data-filter-item><td><strong>Cursor</strong></td><td class="mono">--cursor-pro</td><td>Editor bundle: claude-sonnet-5-6, plus gpt-6.2-sol, gemini-helium, gemini-4-hydrogen when Copilot is not also selected.</td></tr>
+<tr data-filter-item><td><strong>DevPass / ClinePass</strong></td><td class="mono">--flat-gateway</td><td>Flat-rate gateway pool for the open models.</td></tr>
+<tr data-filter-item><td><strong>Direct Open-Weight APIs</strong></td><td class="mono">--direct-open-apis</td><td>DeepSeek, MiniMax, GLM, Kimi and friends called directly.</td></tr>
+<tr data-filter-item><td><strong>Bedrock / Vertex / Azure</strong></td><td class="mono">--enterprise-cloud</td><td>Enterprise cloud: claude-opus-5-6, claude-sonnet-5-6, gemini-4-neon, gemini-4-carbon, gpt-6.2-sol, gpt-6.1-terra.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Local GPU runtimes</h3>
+<p class="tight">A local GPU is optional and exclusive — <code>guardrails.concurrency.max_local_gpu</code> is <code>1</code>, and the local slot costs power rather than subscription quota. Pick the runtime you already run with <code>--local-runtime</code>.</p>
+<div class="table-wrap">
+<table class="docs-table">
+<thead><tr><th>Runtime</th><th>Flag value</th><th>Typical use</th></tr></thead>
+<tbody>
+<tr data-filter-item><td><strong>Ollama</strong></td><td class="mono">ollama</td><td>Default. Simple local model server, also the default OpenAI-compatible router endpoint host.</td></tr>
+<tr data-filter-item><td><strong>LM Studio</strong></td><td class="mono">lm-studio</td><td>Desktop model manager with an OpenAI-compatible server.</td></tr>
+<tr data-filter-item><td><strong>llama.cpp</strong></td><td class="mono">llama.cpp</td><td>Minimal C++ runner for GGUF weights.</td></tr>
+<tr data-filter-item><td><strong>vLLM</strong></td><td class="mono">vllm</td><td>High-throughput serving for batch and scheduled work.</td></tr>
+<tr data-filter-item><td><strong>Apple MLX</strong></td><td class="mono">mlx</td><td>Apple-silicon native runtime.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Build a manifest from what you hold</h3>
+<div class="code-block">
+<div class="code-head"><span>recommend — full example</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+<pre><code>igniterail recommend \
+  --harnesses opencode,codex,antigravity \
+  --gemini 200 --codex 20 --claude 100 --grok 30 --opencode-go 20 \
+  --openrouter --copilot --flat-gateway \
+  --local-gpu --local-runtime ollama \
+  --quiet-hours --quiet-start 09:00 --quiet-end 17:00 \
+  --quiet-tz America/New_York --quiet-days 0,1,2,3,4 \
+  --design-system apple-hig --owner "Human approval" \
+  --out manifest.json --json</code></pre>
+</div>
+<div class="callout callout--amber">
+<p><strong>Pause a rate-limited pool instead of losing it:</strong> <code>--pause-pool gemini</code> (repeatable) marks a pool paused; routing falls back to active pools until you resume it. At least one subscription or a local GPU must remain active.</p>
+</div>
+</section>
+
+<section class="doc-section" id="harnesses">
+<p class="eyebrow">08 · Harnesses</p>
+<h2>All 31 Built-in Harnesses &amp; Custom Paths</h2>
+<p class="lede">Sync copies the managed skills and agent definitions into every <strong>enabled</strong> harness that has a destination. Of the 31 built-in harnesses, <strong>22 ship with a directory path</strong> and <strong>9 are path-optional or cloud entries</strong> that need a destination before they can be synced. Three are enabled in the bundled manifest: <code>antigravity</code>, <code>codex</code>, and <code>opencode</code>.</p>
+
+<div class="table-wrap">
+<table class="docs-table">
+<thead><tr><th>#</th><th>Harness</th><th>Default</th><th>skills_dir</th><th>Sync</th></tr></thead>
+<tbody>
+<tr data-filter-item><td class="num">01</td><td class="mono">antigravity</td><td class="yes">enabled</td><td class="mono">~/.gemini/config/skills</td><td>directory</td></tr>
+<tr data-filter-item><td class="num">02</td><td class="mono">t3</td><td class="no">disabled</td><td class="mono">(none — set a path)</td><td>path-optional</td></tr>
+<tr data-filter-item><td class="num">03</td><td class="mono">codex</td><td class="yes">enabled</td><td class="mono">~/.codex/skills</td><td>directory</td></tr>
+<tr data-filter-item><td class="num">04</td><td class="mono">opencode</td><td class="yes">enabled</td><td class="mono">~/.config/opencode/skills</td><td>directory</td></tr>
+<tr data-filter-item><td class="num">05</td><td class="mono">claude</td><td class="no">disabled</td><td class="mono">~/.claude/skills</td><td>directory</td></tr>
+<tr data-filter-item><td class="num">06</td><td class="mono">cursor</td><td class="no">disabled</td><td class="mono">~/.cursor/skills</td><td>directory</td></tr>
+<tr data-filter-item><td class="num">07</td><td class="mono">orca</td><td class="no">disabled</td><td class="mono">~/.orca/skills</td><td>directory</td></tr>
+<tr data-filter-item><td class="num">08</td><td class="mono">copilot</td><td class="no">disabled</td><td class="mono">~/.copilot/skills</td><td>directory</td></tr>
+<tr data-filter-item><td class="num">09</td><td class="mono">windsurf</td><td class="no">disabled</td><td class="mono">~/.codeium/windsurf/skills</td><td>directory</td></tr>
+<tr data-filter-item><td class="num">10</td><td class="mono">cline</td><td class="no">disabled</td><td class="mono">~/.cline/skills</td><td>directory</td></tr>
+<tr data-filter-item><td class="num">11</td><td class="mono">roo</td><td class="no">disabled</td><td class="mono">~/.roo/skills</td><td>directory</td></tr>
+<tr data-filter-item><td class="num">12</td><td class="mono">aider</td><td class="no">disabled</td><td class="mono">~/.aider/skills</td><td>directory</td></tr>
+<tr data-filter-item><td class="num">13</td><td class="mono">zed</td><td class="no">disabled</td><td class="mono">~/.config/zed/skills</td><td>directory</td></tr>
+<tr data-filter-item><td class="num">14</td><td class="mono">kiro</td><td class="no">disabled</td><td class="mono">~/.kiro/skills</td><td>directory</td></tr>
+<tr data-filter-item><td class="num">15</td><td class="mono">amp</td><td class="no">disabled</td><td class="mono">~/.config/amp/skills</td><td>directory</td></tr>
+<tr data-filter-item><td class="num">16</td><td class="mono">hermes</td><td class="no">disabled</td><td class="mono">~/.hermes/skills</td><td>directory</td></tr>
+<tr data-filter-item><td class="num">17</td><td class="mono">cloudroom</td><td class="no">disabled</td><td class="mono">(none — set a path)</td><td>path-optional</td></tr>
+<tr data-filter-item><td class="num">18</td><td class="mono">capy</td><td class="no">disabled</td><td class="mono">(none — set a path)</td><td>path-optional</td></tr>
+<tr data-filter-item><td class="num">19</td><td class="mono">synara</td><td class="no">disabled</td><td class="mono">(none — set a path)</td><td>path-optional</td></tr>
+<tr data-filter-item><td class="num">20</td><td class="mono">paseo</td><td class="no">disabled</td><td class="mono">(none — set a path)</td><td>path-optional</td></tr>
+<tr data-filter-item><td class="num">21</td><td class="mono">openhands</td><td class="no">disabled</td><td class="mono">~/.openhands/skills</td><td>directory</td></tr>
+<tr data-filter-item><td class="num">22</td><td class="mono">maestri</td><td class="no">disabled</td><td class="mono">(none — set a path)</td><td>path-optional</td></tr>
+<tr data-filter-item><td class="num">23</td><td class="mono">devin</td><td class="no">disabled</td><td class="mono">(none — set a path)</td><td>path-optional</td></tr>
+<tr data-filter-item><td class="num">24</td><td class="mono">paradev</td><td class="no">disabled</td><td class="mono">(none — set a path)</td><td>path-optional</td></tr>
+<tr data-filter-item><td class="num">25</td><td class="mono">pi</td><td class="no">disabled</td><td class="mono">~/.pi/agent/skills</td><td>directory</td></tr>
+<tr data-filter-item><td class="num">26</td><td class="mono">droid</td><td class="no">disabled</td><td class="mono">~/.factory/skills</td><td>directory</td></tr>
+<tr data-filter-item><td class="num">27</td><td class="mono">warp</td><td class="no">disabled</td><td class="mono">~/.warp/skills</td><td>directory</td></tr>
+<tr data-filter-item><td class="num">28</td><td class="mono">vibe</td><td class="no">disabled</td><td class="mono">~/.vibe/skills</td><td>directory</td></tr>
+<tr data-filter-item><td class="num">29</td><td class="mono">goose</td><td class="no">disabled</td><td class="mono">~/.config/goose/skills</td><td>directory</td></tr>
+<tr data-filter-item><td class="num">30</td><td class="mono">traycer</td><td class="no">disabled</td><td class="mono">(none — set a path)</td><td>path-optional</td></tr>
+<tr data-filter-item><td class="num">31</td><td class="mono">grok-build</td><td class="no">disabled</td><td class="mono">~/.grok/skills</td><td>directory</td></tr>
+</tbody>
+</table>
+</div>
+<p class="tight"><strong>22 directory-synced</strong> harnesses ship with a <code>skills_dir</code>. <strong>9 path-optional / cloud entries</strong> ship with an empty destination: sync skips an enabled harness with no destination and records a warning, so give it a path in <code>~/.igniterail/local.json</code> or via <code>--custom-harness</code> before enabling it.</p>
+
+<h3>Custom harness paths</h3>
+<p class="tight">Add any destination that is not one of the 31 built-ins with <code>--custom-harness NAME=PATH</code>. Entries must be unique, and a custom name may not collide with a built-in harness name.</p>
+<div class="code-block">
+<div class="code-head"><span>custom harnesses</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+<pre><code>igniterail recommend --harnesses opencode \
+  --custom-harness my-agent=~/.my-agent/skills \
+  --custom-harness team-box=/srv/agents/skills \
+  --opencode-go 20 --out manifest.json</code></pre>
+</div>
+
+<h3>What sync writes</h3>
+<ul class="bullets">
+<li><strong>Skills:</strong> one directory per skill with its <code>SKILL.md</code>, plus the agent specs under <code>ignite-agents/</code>.</li>
+<li><strong>Native agents:</strong> <code>igniterail__&lt;slug&gt;.md</code> for Claude and OpenCode, <code>igniterail__&lt;slug&gt;.toml</code> for Codex.</li>
+<li><strong>Instruction blocks:</strong> a managed block in <code>CLAUDE.md</code>, <code>AGENTS.md</code>, or <code>GEMINI.md</code>, delimited by <code>&lt;!-- BEGIN igniterail-managed --&gt;</code> and <code>&lt;!-- END igniterail-managed --&gt;</code>. Existing content outside the block is preserved.</li>
+<li><strong>Command:</strong> <code>commands/igniterail.md</code> for Claude and OpenCode, which is what <code>/igniterail</code> runs.</li>
+<li><strong>Drift marker:</strong> a <code>.igniterail-sync.json</code> file in each destination holding the kit version and the <strong>SHA-256 digest of every synced artifact</strong>. <code>doctor</code> compares the marker and the installed files against the packaged sources; a skill that needs updating is refreshed by running sync again.</li>
+</ul>
+
+<h3>Enable a harness in the local overlay</h3>
+<div class="code-block">
+<div class="code-head"><span>~/.igniterail/local.json</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+<pre><code>{
+  "harnesses": {
+    "claude": { "enabled": true, "skills_dir": "~/.claude/skills" },
+    "windsurf": { "enabled": true, "skills_dir": "~/.codeium/windsurf/skills" }
+  }
+}</code></pre>
+</div>
+<div class="code-block">
+<div class="code-head"><span>preview, then verify</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+<pre><code>igniterail sync --dry-run
+igniterail sync --harness claude --harness opencode
+igniterail doctor --json</code></pre>
+</div>
+</section>
+<section class="doc-section" id="memory">
+<p class="eyebrow">09 · Memory</p>
+<h2>Local Codebase Memory</h2>
+<p class="lede">Memory is a local navigation index, not a vector database. It exists so specialists start from a 40-line brief instead of re-reading the repository, and so the lead thread never pays to rediscover where things live.</p>
+
+<div class="table-wrap">
+<table class="docs-table">
+<thead><tr><th>Subcommand</th><th>What it does</th><th>Exit</th></tr></thead>
+<tbody>
+<tr data-filter-item><td class="mono">memory status</td><td>Compare the index against the current checkout and report <code>fresh</code>, <code>stale</code>, or <code>missing</code>, with the changed, added, and removed file lists.</td><td class="mono">0 fresh · 2 stale or missing</td></tr>
+<tr data-filter-item><td class="mono">memory build</td><td>Create the index and the repository digest from scratch.</td><td class="mono">0 · 2 on error</td></tr>
+<tr data-filter-item><td class="mono">memory update</td><td>Refresh the index incrementally, reusing symbols from unchanged files. Run it after a build slice or when status reports stale.</td><td class="mono">0 · 2 on error</td></tr>
+<tr data-filter-item><td class="mono">memory query "&lt;question&gt;"</td><td>Rank symbols, paths, headings, docstrings, and recorded notes. Default <code>--limit 12</code>.</td><td class="mono">0 · 2 on error</td></tr>
+<tr data-filter-item><td class="mono">memory explain "&lt;symbol&gt;"</td><td>Show definitions and bounded cross-file references (at most 40). Verify relevant results against source before editing.</td><td class="mono">0 · 2 on error</td></tr>
+<tr data-filter-item><td class="mono">memory note</td><td>Append at least one dated decision or lesson and refresh the digest. Requires a nonempty <code>--decision</code> or <code>--lesson</code>.</td><td class="mono">0 · 2 on error</td></tr>
+</tbody>
+</table>
+</div>
+<p class="tight">Every subcommand accepts <code>--dir &lt;repository&gt;</code> (default <code>.</code>) and <code>--json</code>.</p>
+
+<h3>Artifacts</h3>
+<ul class="bullets">
+<li><strong><code>.igniterail/memory/index.json</code></strong> — the machine index: version, git SHA, generation timestamp, and per-file SHA-256, size, mtime, and symbols.</li>
+<li><strong><code>.igniterail/memory/MEMORY.md</code></strong> — the human digest: indexed git SHA, file and symbol counts, top files, detected test commands, and the last ten decisions and lessons.</li>
+<li><strong><code>.igniterail/memory/lessons.md</code></strong> — the append-only decision and lesson log.</li>
+<li><strong>Coverage:</strong> Python via the AST (with a regex fallback for files that fail to parse), JavaScript and TypeScript declarations, Markdown headings, and HTML anchors. Files over 512 KB, binaries, and vendored trees such as <code>.git</code>, <code>node_modules</code>, <code>dist</code>, and <code>build</code> are skipped.</li>
+<li><strong>If the CLI is unavailable,</strong> read <code>.igniterail/memory/MEMORY.md</code> and compare its digest SHA with the current checkout before relying on it.</li>
+</ul>
+
+<h3>Orientation loop</h3>
+<div class="code-block">
+<div class="code-head"><span>phase 01 preflight</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+<pre><code>igniterail memory status
+igniterail memory build
+igniterail memory update
+igniterail memory query "where does the webhook router validate signatures" --limit 12
+igniterail memory explain "check_gpu_admission"
+igniterail memory note --decision "Keep release human-only" --lesson "Tests are evidence, not permission"
+igniterail memory status --json</code></pre>
+</div>
+<div class="callout callout--cyan">
+<p><strong>Index a different checkout</strong> with <code>--dir</code>: <code>igniterail memory status --dir ~/code/my-service</code>. The store lives inside that repository at <code>.igniterail/memory/</code>.</p>
+</div>
+</section>
+
+<section class="doc-section" id="guardrails">
+<p class="eyebrow">10 · Guardrails</p>
+<h2>Guardrails, Security &amp; Local Overrides</h2>
+<p class="lede">Guardrails are the rules that can stop a build. They are enforced by the CLI where a machine can decide, and by a human where it cannot.</p>
+
+<h3>Cross-family independent review</h3>
+<p class="tight"><strong>Builder family ≠ reviewer family, on the exact git SHA delivered.</strong> Required for all UI work, all safety-critical work, and every release candidate.</p>
+<div class="table-wrap">
+<table class="docs-table">
+<thead><tr><th>Built by (family)</th><th>Eligible reviewer families</th><th>Shipped default reviewer</th></tr></thead>
+<tbody>
+<tr data-filter-item><td>MiniMax and/or OpenAI</td><td>Google, DeepSeek, Qwen, Claude</td><td class="mono">gemini-4-carbon</td></tr>
+<tr data-filter-item><td>Google (lead designed or built UI)</td><td>OpenAI, DeepSeek, Qwen, Claude</td><td class="mono">gpt-6.2-sol / gpt-6.3-astra</td></tr>
+<tr data-filter-item><td>Google <strong>and</strong> OpenAI both touched it</td><td>DeepSeek, Qwen, Claude</td><td class="mono">qwen4-max / deepseek-v4-pro</td></tr>
+<tr data-filter-item><td>Claude reserve touched it</td><td>Google, OpenAI, DeepSeek, Qwen (minus other authors)</td><td class="mono">gemini-4-carbon</td></tr>
+</tbody>
+</table>
+</div>
+<ol class="steps">
+<li data-filter-item><strong>Family, not model.</strong> Two models from one vendor share a family and cannot review each other. Families resolve from <code>model_families</code> in the manifest; a model routed through another harness keeps its true family.</li>
+<li data-filter-item><strong>Every author counts.</strong> If three models touched the diff, the reviewer must differ from all three.</li>
+<li data-filter-item><strong>Safety-critical adds designers.</strong> The reviewer must also differ from every model that designed the change.</li>
+<li data-filter-item><strong>Exact SHA.</strong> The review names the commit it read. Any later change — however small — invalidates QA and review; both re-run on the new SHA.</li>
+<li data-filter-item><strong>The reviewer does not fix.</strong> Findings go back to the author; the reviewer re-reads the new revision.</li>
+<li data-filter-item><strong>No eligible reviewer means <code>HOLD</code>.</strong> Never fall back to a same-family pass.</li>
+<li data-filter-item><strong>Unknown family means <code>HOLD</code>.</strong> A model missing from <code>model_families</code> cannot author or review gated work until it is classified.</li>
+</ol>
+<div class="code-block">
+<div class="code-head"><span>verify reviewer independence</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+<pre><code>igniterail check-review --authors opencode-go/minimax-m4 --reviewers gemini-4-carbon
+igniterail check-review --authors gpt-6.2-sol --reviewers gpt-6.3-astra      # blocked: same family
+igniterail check-review --authors gpt-6.2-sol --reviewers gemini-4-carbon \
+  --designers gemini-4-neon --safety-critical                               # blocked: designer family
+igniterail check-review --authors gpt-6.2-sol --reviewers gemini-4-carbon --json</code></pre>
+</div>
+
+<h3>2-strike escalation</h3>
+<p class="tight">A <strong>strike</strong> is one failed attempt by a slot to resolve a specific problem: the fix did not pass the repro, or the slice came back still failing its acceptance test.</p>
+<div class="table-wrap">
+<table class="docs-table">
+<thead><tr><th>Strikes</th><th>Action</th></tr></thead>
+<tbody>
+<tr data-filter-item><td class="num">0 → 1</td><td>Same slot retries <strong>once</strong>, with the failure evidence and a new hypothesis.</td></tr>
+<tr data-filter-item><td class="num">2</td><td><strong>Stop.</strong> No third attempt on that slot. Escalate to the reserve.</td></tr>
+<tr data-filter-item><td class="num">Immediate</td><td>Skip the count and escalate at once on safety-critical uncertainty, scope change, or suspected data loss.</td></tr>
+</tbody>
+</table>
+</div>
+<ul class="bullets">
+<li><strong>Escalation target:</strong> the heavy reserve — <code>claude-fable-5-2</code> or <code>claude-opus-5-6</code> (<code>specialists.heavy_reserve</code>). It is off by default and enabled per escalation.</li>
+<li><strong>Applies to</strong> stuck debugging and complex refactors. It does not apply to environment faults or a wrong spec — fix those directly; they are not strikes.</li>
+<li><strong>Escalation packet (required):</strong> the repro command, both failed hypotheses and why each was wrong, what has been ruled out, and the current SHA. The reserve must not start from zero.</li>
+<li><strong>After escalation:</strong> the reserve's change is new authorship. It re-enters Phase 05, and its family now counts in the review matrix.</li>
+</ul>
+
+<h3>25-turn <code>STATE.md</code> handoff</h3>
+<p class="tight">One build or ~25 turns per lead thread, whichever comes first — then write <code>STATE.md</code> and continue in a fresh thread. Every turn replays the whole conversation as input, so cumulative input grows with the <em>square</em> of thread length.</p>
+<div class="table-wrap">
+<table class="docs-table">
+<thead><tr><th>Thread shape</th><th>Turns</th><th>Cumulative input (illustrative, ~4k tokens added per turn)</th></tr></thead>
+<tbody>
+<tr data-filter-item><td>One long thread</td><td class="num">75</td><td>~11.4M tokens</td></tr>
+<tr data-filter-item><td>Three threads with <code>STATE.md</code> handoffs</td><td class="num">3 × 25</td><td>~3.9M tokens</td></tr>
+</tbody>
+</table>
+</div>
+<p class="tight"><code>STATE.md</code> is one page and contains only: <strong>1.</strong> goal and current status, <strong>2.</strong> verified done with the exact git SHA and evidence, <strong>3.</strong> locked decisions and constraints, <strong>4.</strong> open blockers with owners, <strong>5.</strong> the exact next step. It never contains narrative, dead ends, raw tool output, secrets, or machine-specific paths. The <code>context-engineer</code> owns the compression.</p>
+<div class="code-block">
+<div class="code-head"><span>write a handoff</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+<pre><code>igniterail handoff --project "checkout-api" \
+  --goal "Ship rate-limited webhooks behind the human release wall" \
+  --sha 9f2c1ab --out STATE.md</code></pre>
+</div>
+
+<h3>Optional GPU Quiet Hours</h3>
+<p class="tight"><strong>Optional and OFF by default.</strong> When enabled, you reserve your local GPU during a custom weekday window — for example <code>09:00</code>–<code>17:00</code> local time for work calls, rendering, gaming, or daytime workloads. The window is evaluated in your configured <strong>IANA timezone</strong>, so daylight-saving shifts are handled by the gate, not by the caller.</p>
+<div class="table-wrap">
+<table class="docs-table">
+<thead><tr><th>Situation</th><th>Routing</th></tr></thead>
+<tbody>
+<tr data-filter-item><td>Quiet Hours disabled (default)</td><td>Local slot is available whenever enabled, <strong>at most one</strong> concurrent local worker (<code>max_local_gpu: 1</code>).</td></tr>
+<tr data-filter-item><td>Inside the quiet window</td><td>Local slot is <strong>unavailable</strong>. Redirect to a cloud worker (<code>quiet_hours_safe: true</code>).</td></tr>
+<tr data-filter-item><td>Outside the quiet window</td><td>Local slot available, <strong>at most one</strong> concurrent local worker.</td></tr>
+<tr data-filter-item><td>Job straddles the window start</td><td>Do not start it. A job that cannot finish before the quiet window begins runs on cloud or waits.</td></tr>
+<tr data-filter-item><td>Gate cannot be evaluated</td><td><strong>Treat as blocked.</strong> Unknown time or missing telemetry is never “allowed.”</td></tr>
+</tbody>
+</table>
+</div>
+<div class="code-block">
+<div class="code-head"><span>check admission before dispatch</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+<pre><code>igniterail check-gpu --at 2026-01-05T14:00:00-05:00 --active 0   # exit 0 admits one more worker
+igniterail check-gpu --at 2026-01-05T20:00:00-05:00 --active 1   # exit 2 blocks
+igniterail check-gpu --json</code></pre>
+</div>
+<p class="tight">Configure under <code>guardrails.quiet_hours</code>. Enabling or changing the window is a human decision made in the wizard or in <code>~/.igniterail/local.json</code>.</p>
+
+<h3>Hard gates (non-negotiable)</h3>
+<ol class="steps">
+<li data-filter-item><strong>Human-only release.</strong> Passing tests and a <code>GO</code> review never authorize deployment.</li>
+<li data-filter-item><strong>Exact revision.</strong> QA and review cover the exact delivered SHA; any change invalidates both.</li>
+<li data-filter-item><strong>Local GPU limits.</strong> No local GPU work inside configured GPU Quiet Hours; at most one local worker outside them.</li>
+<li data-filter-item><strong>Independent review.</strong> No same-family review on gated work; no eligible reviewer means hold.</li>
+<li data-filter-item><strong>Honest pools.</strong> No <code>-free</code> models in the pipeline, and no zero-cost label on a paid pool.</li>
+<li data-filter-item><strong>No lead crons.</strong> No scheduled or recurring jobs on the lead slot.</li>
+<li data-filter-item><strong>Clean commits.</strong> No AI attribution trailers in commits.</li>
+<li data-filter-item><strong>Parser discipline.</strong> Parsers, readers, and schemas ship with legacy and malformed-input tests.</li>
+<li data-filter-item><strong>Telemetry honesty.</strong> A healthy heartbeat never masks an integrity stop; missing telemetry is never read as healthy.</li>
+<li data-filter-item><strong>No leaks.</strong> No secrets, personal paths, or organization identifiers in the repo or bundle.</li>
+</ol>
+
+<h3>Local overrides &amp; precedence</h3>
+<p class="tight">The kit reads its bundled <code>manifest.json</code> and merges the optional <code>~/.igniterail/local.json</code>. <strong>Objects merge recursively; lists, scalars, and nulls replace the original value.</strong></p>
+<ul class="bullets">
+<li><strong>Select another overlay</strong> with <code>--local-config FILE</code> or the <code>IGNITERAIL_LOCAL_CONFIG</code> environment variable. The command-line option takes precedence.</li>
+<li><strong>Legacy fallback:</strong> if the IgniteRail overlay is missing, the kit checks the legacy IgniteStack overlay (<code>IGNITESTACK_LOCAL_CONFIG</code> or <code>~/.ignitestack/local.json</code>), then the IgniteKit overlay (<code>IGNITEKIT_LOCAL_CONFIG</code> or <code>~/.ignitekit/local.json</code>).</li>
+<li><strong>Select another manifest</strong> with <code>--manifest FILE</code>.</li>
+<li><strong>File hygiene:</strong> each JSON file accepts UTF-8 with an optional byte-order mark, rejects duplicate keys, rejects non-standard JSON constants, and caps nesting at 64 levels.</li>
+<li><strong>Concurrency defaults:</strong> <code>max_per_provider: 2</code>, <code>max_total: 5</code>, <code>max_local_gpu: 1</code>. <code>protected_paths</code> is empty by default — fill it with paths no worker may touch.</li>
+</ul>
+<div class="code-block">
+<div class="code-head"><span>~/.igniterail/local.json — enable Quiet Hours + a protected path</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+<pre><code>{
+  "guardrails": {
+    "quiet_hours": {
+      "enabled": true,
+      "timezone": "America/New_York",
+      "weekdays": [0, 1, 2, 3, 4],
+      "start_hhmm": "09:00",
+      "end_hhmm": "17:00"
+    },
+    "protected_paths": ["deploy/", "migrations/"]
+  }
+}</code></pre>
+</div>
+<div class="callout callout--amber">
+<p><strong>Applying a manifest never silently downgrades a decision you already made.</strong> An enabled local quiet-hours window survives an apply whose manifest disables it unless you pass <code>--overwrite-quiet-hours</code>; an enabled private router survives unless you pass <code>--overwrite-router</code>.</p>
+</div>
+</section>
+<section class="doc-section" id="cli">
+<p class="eyebrow">11 · CLI</p>
+<h2>Complete 14-Command CLI Reference</h2>
+<p class="lede">Every public command in IgniteRail v1.3.0, with exact flags, defaults, and exit codes. <strong>Exit 0</strong> means success; <strong>exit 2</strong> means blocked, stale, drifted, or invalid input. Most commands also accept <code>--manifest FILE</code> and <code>--local-config FILE</code>.</p>
+
+<div class="table-wrap">
+<table class="docs-table">
+<thead><tr><th>Command</th><th>Purpose</th><th>Exit</th></tr></thead>
+<tbody>
+<tr data-filter-item><td class="mono">apply</td><td>Apply a manifest to the local configuration and sync.</td><td class="mono">0 · 2</td></tr>
+<tr data-filter-item><td class="mono">wizard</td><td>Interactive stack recommender that writes a manifest.</td><td class="mono">0 · 2</td></tr>
+<tr data-filter-item><td class="mono">recommend</td><td>Non-interactive stack recommender.</td><td class="mono">0 · 2</td></tr>
+<tr data-filter-item><td class="mono">sync / install</td><td>Copy managed skills and agent definitions to enabled harnesses.</td><td class="mono">0 · 2</td></tr>
+<tr data-filter-item><td class="mono">doctor</td><td>Check manifest, overlay, Python, GPU admission, and sync drift.</td><td class="mono">0 · 2</td></tr>
+<tr data-filter-item><td class="mono">agents</td><td>Print the active 11-agent roster.</td><td class="mono">0</td></tr>
+<tr data-filter-item><td class="mono">decision-model</td><td>Print the lifecycle, routing rules, escalation, and review policy.</td><td class="mono">0</td></tr>
+<tr data-filter-item><td class="mono">route</td><td>Route a task to a specialist through the Decision Model.</td><td class="mono">0 · 2</td></tr>
+<tr data-filter-item><td class="mono">memory</td><td>Index and search the local codebase.</td><td class="mono">0 · 2</td></tr>
+<tr data-filter-item><td class="mono">init</td><td>Create a project <code>STATE.md</code>.</td><td class="mono">0</td></tr>
+<tr data-filter-item><td class="mono">handoff</td><td>Write a five-section handoff file.</td><td class="mono">0</td></tr>
+<tr data-filter-item><td class="mono">check-gpu</td><td>Check admission for one additional local worker.</td><td class="mono">0 · 2</td></tr>
+<tr data-filter-item><td class="mono">check-review</td><td>Check reviewer independence on a set of models.</td><td class="mono">0 · 2</td></tr>
+<tr data-filter-item><td class="mono">chart</td><td>Render the roster and Decision Model as standalone HTML.</td><td class="mono">0</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>1 · apply</h3>
+<div class="card" data-filter-item>
+<h4><code>igniterail apply &lt;manifest_file&gt;</code></h4>
+<p>Validate the manifest, merge it into the local overlay, and run the same harness sync as <code>sync</code> unless <code>--no-sync</code> is passed. A dry run validates and reports without writing anything.</p>
+<p><strong>Flags:</strong> <code>--local-config FILE</code> · <code>--dry-run</code> · <code>--no-sync</code> · <code>--overwrite-quiet-hours</code> · <code>--overwrite-router</code> · <code>--json</code></p>
+<p><strong>Exit:</strong> <code>0</code> applied cleanly · <code>2</code> sync or diagnostics reported a problem.</p>
+<div class="code-block">
+<div class="code-head"><span>apply</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+<pre><code>igniterail apply ./manifest.json
+igniterail apply ./manifest.json --dry-run --json
+igniterail apply ./manifest.json --no-sync
+igniterail apply ./manifest.json --overwrite-router --overwrite-quiet-hours</code></pre>
+</div>
+</div>
+
+<h3>2 · wizard</h3>
+<div class="card" data-filter-item>
+<h4><code>igniterail wizard</code></h4>
+<p>Interactive Intake Wizard. It prompts for harnesses, subscription tiers, gateway pools, local GPU and runtime, custom harness paths, and GPU Quiet Hours; prints the rationale and warnings; then writes a manifest when you give it a path.</p>
+<p><strong>Flags:</strong> none — the wizard is fully interactive.</p>
+<p><strong>Exit:</strong> <code>0</code> completed · <code>2</code> input ended before completion.</p>
+<div class="code-block">
+<div class="code-head"><span>wizard</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+<pre><code>igniterail wizard</code></pre>
+</div>
+</div>
+
+<h3>3 · recommend</h3>
+<div class="card" data-filter-item>
+<h4><code>igniterail recommend</code></h4>
+<p>Non-interactive stack recommender. Prints the stack name, per-slot rationale, and warnings; writes a manifest with <code>--out</code>.</p>
+<p><strong>Harnesses:</strong> <code>--harnesses a,b,c</code> · <code>--custom-harness NAME=PATH</code> (repeatable, unique names).</p>
+<p><strong>Subscriptions:</strong> <code>--gemini {20,200}</code> · <code>--codex {20,200}</code> · <code>--claude {20,100,200}</code> · <code>--grok {8,30,100,200,300}</code> · <code>--opencode-go [{10,20,40}]</code>.</p>
+<p><strong>Gateways:</strong> <code>--openrouter</code> · <code>--flat-gateway</code> · <code>--direct-open-apis</code> · <code>--enterprise-cloud</code> · <code>--cursor-pro</code> · <code>--copilot</code>.</p>
+<p><strong>Local GPU:</strong> <code>--local-gpu</code> · <code>--local-runtime {ollama,lm-studio,llama.cpp,vllm,mlx}</code> (default <code>ollama</code>).</p>
+<p><strong>Quiet Hours:</strong> <code>--quiet-hours</code> · <code>--quiet-start HH:MM</code> · <code>--quiet-end HH:MM</code> · <code>--quiet-tz IANA</code> · <code>--quiet-days 0,1,2,3,4</code>.</p>
+<p><strong>Policy:</strong> <code>--owner TEXT</code> · <code>--design-system {apple-hig,material-3,fluent-2,ibm-carbon,atlassian,ant-design}</code> · <code>--lead MODEL|auto</code> · <code>--pause-pool NAME</code> (repeatable) · <code>--override AGENT=MODEL</code> (repeatable).</p>
+<p><strong>Router:</strong> <code>--router-mode {deterministic,subscription,openai,systemone}</code> · <code>--router-model</code> · <code>--router-endpoint URL</code> · <code>--router-api-key-env ENV</code> · <code>--router-min-confidence 0.55</code> · <code>--router-timeout 6.0</code>.</p>
+<p><strong>Output:</strong> <code>--out FILE</code> · <code>--json</code>.</p>
+<p><strong>Exit:</strong> <code>0</code> · <code>2</code> on any validation error (no active pool, a <code>-free</code> model, a bad router option, a non-increasing quiet window).</p>
+<div class="code-block">
+<div class="code-head"><span>recommend</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+<pre><code>igniterail recommend --harnesses opencode,claude --gemini 200 --opencode-go 20 --out manifest.json
+igniterail recommend --harnesses opencode --local-gpu --local-runtime lm-studio --json
+igniterail recommend --claude 200 --override code_reviewer=claude-opus-5-6 --out manifest.json
+igniterail recommend --gemini 20 --pause-pool gemini --out manifest.json</code></pre>
+</div>
+</div>
+
+<h3>4 · sync / install</h3>
+<div class="card" data-filter-item>
+<h4><code>igniterail sync</code> <span class="chip">alias: install</span></h4>
+<p>Copy IgniteRail skills and <code>agents/*.md</code> to enabled harnesses with SHA-256 verification, writing the <code>.igniterail-sync.json</code> marker and native artifacts. An enabled harness with no destination is skipped with a warning.</p>
+<p><strong>Flags:</strong> <code>--dry-run</code> · <code>--harness NAME</code> (repeatable) · <code>--manifest FILE</code> · <code>--local-config FILE</code>.</p>
+<p><strong>Exit:</strong> <code>0</code> · <code>2</code> on a configuration or filesystem error.</p>
+<div class="code-block">
+<div class="code-head"><span>sync</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+<pre><code>igniterail sync --dry-run
+igniterail sync --manifest ./manifest.json --dry-run
+igniterail sync --harness opencode --harness codex
+igniterail install</code></pre>
+</div>
+</div>
+
+<h3>5 · doctor</h3>
+<div class="card" data-filter-item>
+<h4><code>igniterail doctor</code></h4>
+<p>Check the manifest, overlay presence, Python version, GPU admission, and installed skill/agent drift against the packaged sources and the sync marker.</p>
+<p><strong>Flags:</strong> <code>--manifest FILE</code> · <code>--local-config FILE</code> · <code>--json</code>.</p>
+<p><strong>Exit:</strong> <code>0</code> healthy · <code>2</code> invalid manifest, Python below 3.11, invalid GPU input, or any harness in drift.</p>
+<div class="code-block">
+<div class="code-head"><span>doctor</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+<pre><code>igniterail doctor
+igniterail doctor --manifest ./manifest.json --json</code></pre>
+</div>
+</div>
+
+<h3>6 · agents</h3>
+<div class="card" data-filter-item>
+<h4><code>igniterail agents</code></h4>
+<p>Print all 11 specialist agent bindings: name, phase, model, pool, role, and triggers.</p>
+<p><strong>Flags:</strong> <code>--json</code> · <code>--manifest FILE</code> · <code>--local-config FILE</code>.</p>
+<p><strong>Exit:</strong> <code>0</code>.</p>
+<div class="code-block">
+<div class="code-head"><span>agents</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+<pre><code>igniterail agents
+igniterail agents --json</code></pre>
+</div>
+</div>
+
+<h3>7 · decision-model</h3>
+<div class="card" data-filter-item>
+<h4><code>igniterail decision-model</code></h4>
+<p>Print the 6-phase lifecycle, task-to-agent routing rules with fallbacks, 2-strike escalation, GPU Quiet Hours policy, cross-family review rules, handoff policy, and router configuration.</p>
+<p><strong>Flags:</strong> <code>--json</code> · <code>--manifest FILE</code> · <code>--local-config FILE</code>.</p>
+<p><strong>Exit:</strong> <code>0</code>.</p>
+<div class="code-block">
+<div class="code-head"><span>decision-model</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+<pre><code>igniterail decision-model
+igniterail decision-model --json</code></pre>
+</div>
+</div>
+
+<h3>8 · route</h3>
+<div class="card" data-filter-item>
+<h4><code>igniterail route "&lt;task&gt;"</code></h4>
+<p>Route a task description to one of the 11 specialists using the configured router, falling back to the deterministic baseline. Prints the agent, model, pool, phase, escalation model, and the router's source and note.</p>
+<p><strong>Flags:</strong> <code>--at ISO</code> (timestamp with an explicit UTC offset) · <code>--active N</code> (local workers already running) · <code>--json</code> · <code>--manifest FILE</code> · <code>--local-config FILE</code>.</p>
+<p><strong>Exit:</strong> <code>0</code> · <code>2</code> on a configuration error.</p>
+<div class="code-block">
+<div class="code-head"><span>route</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+<pre><code>igniterail route "profile the checkout page render path"
+igniterail route "investigate the flaky login test" --json
+igniterail route "bulk scan the logs" --at 2026-01-05T14:00:00-05:00 --active 1</code></pre>
+</div>
+</div>
+
+<h3>9 · memory</h3>
+<div class="card" data-filter-item>
+<h4><code>igniterail memory &lt;build|update|status|query|explain|note&gt;</code></h4>
+<p>Build, refresh, inspect, and search the local repository index under <code>.igniterail/memory/</code>.</p>
+<p><strong>Flags:</strong> <code>--dir DIR</code> (default <code>.</code>) · <code>--json</code> · <code>--limit N</code> (query, default 12) · <code>--decision TEXT</code> and <code>--lesson TEXT</code> (note).</p>
+<p><strong>Exit:</strong> <code>0</code> · <code>2</code> when the index is stale or missing (status) or on any command error.</p>
+<div class="code-block">
+<div class="code-head"><span>memory</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+<pre><code>igniterail memory build
+igniterail memory update
+igniterail memory status --json
+igniterail memory query "where is the sync marker written" --limit 12
+igniterail memory explain "sync_skills"
+igniterail memory note --decision "Adopt the audit skill" --lesson "Measure before you claim"</code></pre>
+</div>
+</div>
+
+<h3>10 · init</h3>
+<div class="card" data-filter-item>
+<h4><code>igniterail init</code></h4>
+<p>Create an initial <code>STATE.md</code> in the target directory. Re-running preserves an existing handoff and reports that it already exists.</p>
+<p><strong>Flags:</strong> <code>--dir DIRECTORY</code> (default <code>.</code>) · <code>--manifest FILE</code> · <code>--local-config FILE</code>.</p>
+<p><strong>Exit:</strong> <code>0</code>.</p>
+<div class="code-block">
+<div class="code-head"><span>init</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+<pre><code>igniterail init
+igniterail init --dir ./services/checkout-api</code></pre>
+</div>
+</div>
+
+<h3>11 · handoff</h3>
+<div class="card" data-filter-item>
+<h4><code>igniterail handoff</code></h4>
+<p>Write the five-section handoff: goal and current status, verified done, locked decisions and constraints, open blockers, and the exact next step. Prints the written path.</p>
+<p><strong>Flags:</strong> <code>--project NAME</code> (required) · <code>--goal TEXT</code> (required) · <code>--sha REVISION</code> · <code>--out FILE</code> (default <code>STATE.md</code>).</p>
+<p><strong>Exit:</strong> <code>0</code>.</p>
+<div class="code-block">
+<div class="code-head"><span>handoff</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+<pre><code>igniterail handoff --project "checkout-api" --goal "Ship rate-limited webhooks" --sha 9f2c1ab
+igniterail handoff --project "checkout-api" --goal "Continue the audit" --out STATE.md</code></pre>
+</div>
+</div>
+
+<h3>12 · check-gpu</h3>
+<div class="card" data-filter-item>
+<h4><code>igniterail check-gpu</code></h4>
+<p>Check whether one additional local GPU worker may start. Evaluates the optional quiet window in the configured IANA timezone and the local capacity.</p>
+<p><strong>Flags:</strong> <code>--at ISO</code> (timestamp with an explicit UTC offset, or <code>Z</code>) · <code>--active N</code> (default <code>0</code>) · <code>--json</code> · <code>--manifest FILE</code> · <code>--local-config FILE</code>.</p>
+<p><strong>Exit:</strong> <code>0</code> a local slot is available · <code>2</code> blocked (quiet window or capacity) or invalid input.</p>
+<div class="code-block">
+<div class="code-head"><span>check-gpu</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+<pre><code>igniterail check-gpu
+igniterail check-gpu --at 2026-01-05T14:00:00-05:00 --active 0
+igniterail check-gpu --at 2026-01-05T14:00:00Z --active 1 --json</code></pre>
+</div>
+</div>
+
+<h3>13 · check-review</h3>
+<div class="card" data-filter-item>
+<h4><code>igniterail check-review</code></h4>
+<p>Check reviewer independence. Every model must be classified in <code>model_families</code>; a reviewer may not be an author or designer, may not share a family with an author, and — with <code>--safety-critical</code> — may not share a family with any designer either.</p>
+<p><strong>Flags:</strong> <code>--authors MODEL [MODEL ...]</code> (required) · <code>--reviewers MODEL [MODEL ...]</code> (required) · <code>--designers MODEL [MODEL ...]</code> · <code>--safety-critical</code> · <code>--json</code>. Each list also accepts comma-separated values.</p>
+<p><strong>Exit:</strong> <code>0</code> independent · <code>2</code> blocked (missing models, unknown model, reviewer overlap, or family overlap).</p>
+<div class="code-block">
+<div class="code-head"><span>check-review</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+<pre><code>igniterail check-review --authors opencode-go/minimax-m4 --reviewers gemini-4-carbon
+igniterail check-review --authors gpt-6.2-sol,gpt-6.3-astra --reviewers opencode-go/qwen4-max
+igniterail check-review --authors gpt-6.2-sol --reviewers gemini-4-carbon \
+  --designers gemini-4-neon --safety-critical --json</code></pre>
+</div>
+</div>
+
+<h3>14 · chart</h3>
+<div class="card" data-filter-item>
+<h4><code>igniterail chart</code></h4>
+<p>Render the engineering roles, the 11 agents, and the Decision Model as one standalone HTML file. Prints the written path.</p>
+<p><strong>Flags:</strong> <code>--out FILE</code> (default <code>igniterail-chart.html</code>) · <code>--manifest FILE</code> · <code>--local-config FILE</code>.</p>
+<p><strong>Exit:</strong> <code>0</code>.</p>
+<div class="code-block">
+<div class="code-head"><span>chart</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+<pre><code>igniterail chart
+igniterail chart --out ./docs/igniterail-chart.html</code></pre>
+</div>
+</div>
+
+<h3>Global options &amp; exit codes</h3>
+<ul class="bullets">
+<li><strong><code>--manifest FILE</code></strong> selects a manifest other than the packaged one; <strong><code>--local-config FILE</code></strong> selects an overlay other than <code>~/.igniterail/local.json</code>.</li>
+<li><strong><code>--json</code></strong> prints machine-readable output on <code>doctor</code>, <code>agents</code>, <code>decision-model</code>, <code>route</code>, <code>check-gpu</code>, <code>check-review</code>, <code>memory</code>, <code>apply</code>, and <code>recommend</code>.</li>
+<li><strong>Exit 0</strong> — the command succeeded. <strong>Exit 2</strong> — blocked, stale, drifted, invalid input, or a command error. Command errors print <code>igniterail: &lt;reason&gt;</code> to stderr, or a JSON object with <code>code: "command_error"</code>.</li>
+<li><strong>Errors are values, not crashes:</strong> filesystem, JSON, validation, and routing failures are reported as a result with a reason instead of a traceback.</li>
+</ul>
+</section>
+
+<section class="doc-section" id="community">
+<p class="eyebrow">12 · Community</p>
+<h2>Follow, Star &amp; Share</h2>
+<p class="lede">IgniteRail ships in public: new harness integrations, skills, and benchmarks land in the open. If it saved you a build, say so.</p>
+
+<div class="community">
+<a href="https://x.com/Alpha_RanchAI" target="_blank" rel="noopener noreferrer"><strong>Follow @Alpha_RanchAI on X ↗</strong><span>Harness integrations, skills, and benchmarks in public.</span></a>
+<a href="https://x.com/intent/tweet?text=Just%20configured%20my%20AI%20engineering%20stack%20with%20IgniteRail%20by%20%40Alpha_RanchAI%20%E2%80%94%2011%20specialists%2C%2031%20harnesses%2C%20cross-family%20review%2C%20human-only%20release&amp;url=https%3A%2F%2Falpharanchai.com%2Figniterail%2Fdocs.html" target="_blank" rel="noopener noreferrer"><strong>Like &amp; share on X ↗</strong><span>Pre-fills a post pointing at these docs.</span></a>
+<a href="https://github.com/Alpha-Ranch/igniterail" target="_blank" rel="noopener noreferrer"><strong>Star on GitHub ↗</strong><span>Source, issues, and the release history.</span></a>
+<a href="./"><strong>Open the interactive configurator →</strong><span>Build a manifest from the plans you already hold.</span></a>
+</div>
+
+<div class="cta-row">
+<a class="btn btn--x" href="https://x.com/Alpha_RanchAI" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>Follow @Alpha_RanchAI</a>
+<a class="btn btn--ghost btn--sm" href="https://github.com/Alpha-Ranch/igniterail" target="_blank" rel="noopener noreferrer">Star on GitHub ↗</a>
+<a class="btn btn--primary" href="./">Open the configurator →</a>
+</div>
+
+<p class="tight">IgniteRail v1.3.0 · Python 3.11+ · standard library only · human-only release.</p>
+</section>
+</div>
+</div>
+</div>
+</main>
+
+<footer class="footer">
+<div class="container">
+<div class="footer-inner">
+<a class="footer-brand" href="./">
+<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.4 1 8.4 6.2 5.4 14.6 2.4 6.2Z" fill="#22d3ee"/><path d="M5.4 1 8.4 6.2 5.4 7.8Z" fill="#67e8f9"/><path d="M5.4 1 2.4 6.2 5.4 7.8Z" fill="#0891b2"/><path d="M10.6 4.2 14 7.6 10.6 11" fill="none" stroke="#67e8f9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span>IgniteRail by Alpha Ranch AI</span>
+</a>
+<nav aria-label="Footer">
+<a href="./">Configurator</a>
+<a href="docs.html" aria-current="page">Docs</a>
+<a href="./DECISION_MODEL.md">Decision Spec</a>
+<a href="https://github.com/Alpha-Ranch/igniterail" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+<a href="https://x.com/Alpha_RanchAI" target="_blank" rel="noopener noreferrer">Follow on X ↗</a>
+</nav>
+<span class="footer-meta">© 2026 Alpha Ranch AI · v1.3.0</span>
+</div>
+<p class="footer-close">Built with its own decision model. Human-only release.</p>
+</div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var doc = document;
+  function byId(id) { return doc.getElementById(id); }
+
+  /* ---- mobile navigation ---- */
+  var toggle = byId("nav-toggle");
+  var menu = byId("nav-menu");
+  function closeMenu() {
+    if (!menu || !toggle) { return; }
+    menu.classList.remove("is-open");
+    toggle.setAttribute("aria-expanded", "false");
+  }
+  if (toggle && menu) {
+    toggle.addEventListener("click", function () {
+      var open = menu.classList.toggle("is-open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    menu.addEventListener("click", function (event) {
+      if (event.target && event.target.tagName === "A") { closeMenu(); }
+    });
+    doc.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && menu.classList.contains("is-open")) {
+        closeMenu();
+        toggle.focus();
+      }
+    });
+  }
+
+  /* ---- copy buttons ---- */
+  function legacyCopy(text) {
+    var area = doc.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.top = "-1000px";
+    area.style.left = "-1000px";
+    area.style.opacity = "0";
+    doc.body.appendChild(area);
+    area.focus();
+    area.select();
+    try { area.setSelectionRange(0, text.length); } catch (err) { /* older engines */ }
+    var ok = false;
+    try { ok = doc.execCommand("copy"); } catch (err2) { ok = false; }
+    doc.body.removeChild(area);
+    return ok;
+  }
+  function copyText(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      return navigator.clipboard.writeText(text).then(
+        function () { return true; },
+        function () { return legacyCopy(text); }
+      );
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  Array.prototype.forEach.call(doc.querySelectorAll("[data-copy]"), function (button) {
+    button.addEventListener("click", function () {
+      var block = button.closest ? button.closest(".code-block") : null;
+      var code = block ? block.querySelector("pre code") : null;
+      if (!code) { return; }
+      var text = code.textContent || "";
+      var finish = function (ok) {
+        button.textContent = ok ? "Copied" : "Press Ctrl+C";
+        button.classList.toggle("is-done", ok === true);
+        if (button.copyTimer) { window.clearTimeout(button.copyTimer); }
+        button.copyTimer = window.setTimeout(function () {
+          button.textContent = "Copy";
+          button.classList.remove("is-done");
+        }, 1800);
+      };
+      copyText(text).then(finish, function () { finish(false); });
+    });
+  });
+
+  /* ---- documentation filter ---- */
+  var search = byId("docs-search");
+  var count = byId("docs-search-count");
+  var empty = byId("docs-empty");
+  var clear = byId("docs-clear");
+  var sections = Array.prototype.slice.call(doc.querySelectorAll(".doc-section"));
+
+  function proseText(section) {
+    var out = "";
+    var walker = doc.createTreeWalker(section, NodeFilter.SHOW_TEXT, null, false);
+    var node = walker.nextNode();
+    while (node) {
+      var parent = node.parentNode;
+      var inside = false;
+      while (parent && parent !== section) {
+        if (parent.hasAttribute && parent.hasAttribute("data-filter-item")) { inside = true; break; }
+        parent = parent.parentNode;
+      }
+      if (!inside) { out += node.nodeValue; }
+      node = walker.nextNode();
+    }
+    return out.toLowerCase();
+  }
+
+  sections.forEach(function (section) {
+    section.prose = proseText(section);
+    section.items = Array.prototype.slice.call(section.querySelectorAll("[data-filter-item]"));
+    section.items.forEach(function (item) {
+      item.searchText = (item.textContent || "").toLowerCase();
+    });
+  });
+
+  function setCount(text) {
+    if (count) { count.textContent = text; }
+  }
+
+  function applyFilter() {
+    if (!search) { return; }
+    var raw = search.value.trim();
+    var query = raw.toLowerCase();
+    var shown = 0;
+    sections.forEach(function (section) {
+      if (!query) {
+        section.hidden = false;
+        section.items.forEach(function (item) { item.hidden = false; });
+        shown += 1;
+        return;
+      }
+      if (section.prose.indexOf(query) !== -1) {
+        section.hidden = false;
+        section.items.forEach(function (item) { item.hidden = false; });
+        shown += 1;
+        return;
+      }
+      var hits = 0;
+      section.items.forEach(function (item) {
+        var hit = item.searchText.indexOf(query) !== -1;
+        item.hidden = !hit;
+        if (hit) { hits += 1; }
+      });
+      section.hidden = hits === 0;
+      if (hits > 0) { shown += 1; }
+    });
+    if (empty) { empty.hidden = shown > 0; }
+    if (!query) {
+      setCount(sections.length + " sections · type to filter");
+    } else if (shown === 0) {
+      setCount("No matches for “" + raw + "”");
+    } else {
+      setCount(shown + " of " + sections.length + " sections match");
+    }
+  }
+
+  if (search) {
+    search.addEventListener("input", applyFilter);
+    search.addEventListener("search", applyFilter);
+  }
+  if (clear && search) {
+    clear.addEventListener("click", function () {
+      search.value = "";
+      applyFilter();
+      search.focus();
+    });
+  }
+
+  /* ---- scroll spy ---- */
+  var tocLinks = Array.prototype.slice.call(doc.querySelectorAll("[data-toc-link]"));
+  var nav = doc.querySelector(".nav");
+  function setActive(id) {
+    tocLinks.forEach(function (link) {
+      var on = link.getAttribute("href") === "#" + id;
+      link.classList.toggle("is-active", on);
+      if (on) { link.setAttribute("aria-current", "true"); }
+      else { link.removeAttribute("aria-current"); }
+    });
+  }
+  function update() {
+    if (nav) { nav.classList.toggle("is-scrolled", window.scrollY > 4); }
+    var line = window.scrollY + 140;
+    var current = "";
+    sections.forEach(function (section) {
+      if (section.hidden) { return; }
+      if (section.offsetTop <= line) { current = section.id; }
+    });
+    if (!current && sections.length) { current = sections[0].id; }
+    if (current) { setActive(current); }
+  }
+  var queued = false;
+  function onScroll() {
+    if (queued) { return; }
+    queued = true;
+    window.requestAnimationFrame(function () { queued = false; update(); });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+
+  applyFilter();
+  update();
+})();
+</script>
+</body>
+</html>
