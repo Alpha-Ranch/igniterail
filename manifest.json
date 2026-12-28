@@ -1,0 +1,512 @@
+{
+  "kit": "igniterail",
+  "version": "1.3.0",
+  "stack_name": "IgniteRail — Neon-Led Engineering Stack",
+  "design_system": {
+    "id": "apple-hig",
+    "name": "Apple HIG",
+    "spacing_scale": "4px/8px clarity rhythm",
+    "focus": "Effortless navigation, crisp typography, accessibility"
+  },
+  "lead": {
+    "role": "Lead Architect",
+    "provider": "antigravity",
+    "model": "gemini-4-neon",
+    "family": "google",
+    "pool": "Gemini",
+    "default_effort": "medium",
+    "max_turns_per_thread": 25,
+    "handoff_file": "STATE.md",
+    "allow_scheduled_crons": false
+  },
+  "sparring": {
+    "role": "Systems & Major UI Sparring (On-Demand)",
+    "provider": "codex",
+    "model": "gpt-6.3-astra",
+    "family": "openai",
+    "mandatory": false
+  },
+  "specialists": {
+    "frontend": {
+      "role": "Frontend & UI",
+      "provider": "opencode",
+      "model": "opencode-go/minimax-m4",
+      "fast_model": "opencode-go/minimax-m3.1-flash",
+      "family": "minimax",
+      "pool": "OpenCode Go"
+    },
+    "backend": {
+      "role": "Backend, APIs & Integration",
+      "provider": "codex",
+      "model": "gpt-6.2-sol",
+      "family": "openai",
+      "pool": "OpenAI / Codex"
+    },
+    "discovery": {
+      "role": "Discovery & Test Prep",
+      "provider": "antigravity",
+      "model": "gemini-helium",
+      "family": "google",
+      "pool": "Gemini $200"
+    },
+    "heavy_reserve": {
+      "role": "Optional Heavyweight Escalation",
+      "provider": "claudeAgent",
+      "model": "claude-opus-5-6",
+      "family": "claude",
+      "pool": "Reserve Only",
+      "enabled_by_default": false
+    }
+  },
+  "routine_workers": [
+    {
+      "name": "Tools First",
+      "provider": "local",
+      "model": "deterministic",
+      "family": "tools",
+      "pool": "Deterministic tools",
+      "quiet_hours_safe": true,
+      "use": "pytest, Playwright, linters, scripts, igniterail check-gpu"
+    },
+    {
+      "name": "DeepSeek V4.1 Flash / V4 Pro",
+      "provider": "opencode",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "pro_model": "opencode-go/deepseek-v4-pro",
+      "family": "deepseek",
+      "pool": "OpenCode Go",
+      "quiet_hours_safe": true,
+      "use": "Modules, adapters, refactors, log scans, regression tests"
+    },
+    {
+      "name": "Agnes 3.0 Flash / 2.5 Pro · GLM-5.4",
+      "provider": "opencode",
+      "model": "agnes/agnes-3.0-flash",
+      "pro_model": "agnes/agnes-2.5-pro",
+      "alt_model": "opencode-go/glm-5.4",
+      "family": "agnes",
+      "quiet_hours_safe": true,
+      "use": "Bounded features, components, fixtures, test data"
+    },
+    {
+      "name": "Local Qwen4 35B",
+      "provider": "opencode",
+      "model": "local/Qwen4-35B-A3B",
+      "aliases": ["local/Qwen3.8-Flash"],
+      "family": "qwen",
+      "pool": "Local GPU",
+      "capacity_pool": "local-gpu",
+      "max_concurrent": 1,
+      "quiet_hours_safe": false,
+      "use": "Local-first or hybrid coding, profiling & bulk scans"
+    }
+  ],
+  "verification": {
+    "qa": {
+      "role": "Functional & Browser QA",
+      "provider": "antigravity",
+      "model": "gemini-helium",
+      "overflow_model": "opencode-go/deepseek-v4.1-flash",
+      "family": "google",
+      "pool": "Gemini $200"
+    },
+    "independent_review": {
+      "required_for": ["ui", "safety_critical", "release_candidate"],
+      "default_reviewer": {
+        "provider": "antigravity",
+        "model": "gemini-4-carbon",
+        "family": "google",
+        "pool": "Gemini $200"
+      },
+      "matrix": [
+        { "built_by": "MiniMax / Codex Sol", "reviewer": "Gemini 4 Carbon" },
+        { "built_by": "Neon designed + UI", "reviewer": "Codex Sol / GPT-6.3 Astra" },
+        { "built_by": "Neon + Sol touched", "reviewer": "Qwen4 Max / DeepSeek V4 Pro" }
+      ]
+    }
+  },
+  "scheduled_ops": {
+    "strategy": "hybrid_flat_rate",
+    "cloud_and_parent": "opencode-go/deepseek-v4.1-flash",
+    "local_worker": "local/Qwen4-35B-A3B",
+    "allow_lead_crons": false
+  },
+  "guardrails": {
+    "quiet_hours": {
+      "enabled": false,
+      "timezone": "America/New_York",
+      "weekdays": [0, 1, 2, 3, 4],
+      "start_hhmm": "09:00",
+      "end_hhmm": "17:00"
+    },
+    "concurrency": {
+      "max_per_provider": 2,
+      "max_total": 5,
+      "max_local_gpu": 1
+    },
+    "no_ai_commit_trailers": true,
+    "require_exact_revision_match": true,
+    "human_only_release": true,
+    "protected_paths": []
+  },
+  "model_families": {
+    "gemini-4-neon": "google",
+    "gemini-4-carbon": "google",
+    "gemini-4-hydrogen": "google",
+    "gemini-helium": "google",
+    "gpt-6.3-astra": "openai",
+    "gpt-6.2-sol": "openai",
+    "gpt-6.1-terra": "openai",
+    "gpt-6-luna": "openai",
+    "minimax-m4": "minimax",
+    "minimax-m3.1-flash": "minimax",
+    "minimax-m3": "minimax",
+    "deepseek-v4.1-flash": "deepseek",
+    "deepseek-v4.1-flash-fast": "deepseek",
+    "deepseek-v4-pro": "deepseek",
+    "agnes-3.0-flash": "agnes",
+    "agnes-2.5-pro": "agnes",
+    "agnes-2.5-flash": "agnes",
+    "glm-5.4": "glm",
+    "glm-5.3": "glm",
+    "glm-5.3-flash": "glm",
+    "glm-5.2": "glm",
+    "qwen4-max": "qwen",
+    "qwen3.8-max": "qwen",
+    "qwen3.8-flash": "qwen",
+    "qwen4-35b-a3b": "qwen",
+    "claude-fable-5-2": "claude",
+    "claude-opus-5-6": "claude",
+    "claude-sonnet-5-6": "claude",
+    "claude-haiku-5-5": "claude",
+    "grok-4.7": "grok",
+    "nemotron-3.5-decision-8b": "nvidia",
+    "kimi-k3": "kimi",
+    "kimi-k3.1-pro": "kimi",
+    "kimi-k3.2-flash": "kimi",
+    "gemini-4-argon": "google",
+    "gpt-5.6-luna": "openai",
+    "mimo-v2.6-pro": "mimo",
+    "step-5": "step",
+    "glm-5.3-fast": "glm",
+    "hy3": "hunyuan",
+    "hy4": "hunyuan",
+    "hy4-flash": "hunyuan",
+    "hy4-preview": "hunyuan",
+    "kimi-k2.7-code": "kimi",
+    "kimi-k3.1-pro-fast": "kimi",
+    "longcat-2.0": "longcat",
+    "longcat-2.5": "longcat",
+    "mimo-v2.6-flash": "mimo",
+    "muse-ember-1.1": "muse",
+    "muse-spark-1.2-contributor": "muse",
+    "muse-spark-1.3-contributor": "muse",
+    "beam-contributor": "beam",
+    "qwen3.7-plus": "qwen",
+    "step-5-preview": "step",
+    "subq-savant-1.4": "subq",
+    "subq-savant-1.5": "subq"
+  },
+  "agents": {
+    "conductor": {
+      "name": "Conductor",
+      "phase": "02-spec-orchestrate",
+      "role": "Spec and orchestration",
+      "triggers": [
+        "scope",
+        "acceptance criteria"
+      ],
+      "provider": "antigravity",
+      "model": "gemini-4-neon",
+      "family": "google",
+      "pool": "Gemini"
+    },
+    "context_engineer": {
+      "name": "Context Engineer",
+      "phase": "01-orient",
+      "role": "Discovery",
+      "triggers": [
+        "repository mapping",
+        "constraints"
+      ],
+      "provider": "antigravity",
+      "model": "gemini-helium",
+      "family": "google",
+      "pool": "Gemini $200"
+    },
+    "backend_architect": {
+      "name": "Backend Architect",
+      "phase": "03-architecture-build",
+      "role": "Backend architecture",
+      "triggers": [
+        "API contracts",
+        "service boundaries"
+      ],
+      "provider": "codex",
+      "model": "gpt-6.3-astra",
+      "family": "openai",
+      "pool": "OpenAI / Codex"
+    },
+    "frontend_engineer": {
+      "name": "Frontend Engineer",
+      "phase": "04-build",
+      "role": "Frontend UI",
+      "triggers": [
+        "components",
+        "accessibility"
+      ],
+      "provider": "opencode",
+      "model": "opencode-go/minimax-m4",
+      "family": "minimax",
+      "pool": "OpenCode Go"
+    },
+    "data_engineer": {
+      "name": "Data Engineer",
+      "phase": "03-architecture-build",
+      "role": "Backend and data APIs",
+      "triggers": [
+        "schemas",
+        "migrations"
+      ],
+      "provider": "codex",
+      "model": "gpt-6.2-sol",
+      "family": "openai",
+      "pool": "OpenAI / Codex"
+    },
+    "test_engineer": {
+      "name": "Test Engineer",
+      "phase": "05-verify",
+      "role": "Testing and QA",
+      "triggers": [
+        "regressions",
+        "browser tests"
+      ],
+      "provider": "antigravity",
+      "model": "gemini-helium",
+      "family": "google",
+      "pool": "Gemini $200"
+    },
+    "infra_devops_engineer": {
+      "name": "Infra/DevOps Engineer",
+      "phase": "06-ship-ops",
+      "role": "Scheduled and routine operations",
+      "triggers": [
+        "CI/CD",
+        "scheduled jobs"
+      ],
+      "provider": "opencode",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "family": "deepseek",
+      "pool": "OpenCode Go"
+    },
+    "security_engineer": {
+      "name": "Security Engineer",
+      "phase": "05-verify",
+      "role": "Security review",
+      "triggers": [
+        "threat modeling",
+        "security checks"
+      ],
+      "provider": "antigravity",
+      "model": "gemini-4-carbon",
+      "family": "google",
+      "pool": "Gemini $200"
+    },
+    "code_reviewer": {
+      "name": "Code Reviewer",
+      "phase": "05-verify",
+      "role": "Code review",
+      "triggers": [
+        "independent review",
+        "release gate"
+      ],
+      "cross_family": true,
+      "provider": "antigravity",
+      "model": "gemini-4-carbon",
+      "family": "google",
+      "pool": "Gemini $200"
+    },
+    "debugger": {
+      "name": "Debugger",
+      "phase": "04-build",
+      "role": "Debugging",
+      "triggers": [
+        "failed tests",
+        "incidents"
+      ],
+      "provider": "codex",
+      "model": "gpt-6.2-sol",
+      "family": "openai",
+      "pool": "OpenAI / Codex",
+      "escalation_model": "claude-opus-5-6"
+    },
+    "perf_observability_engineer": {
+      "name": "Performance/Observability Engineer",
+      "phase": "06-ship-ops",
+      "role": "Local GPU operations and performance",
+      "triggers": [
+        "profiling",
+        "telemetry"
+      ],
+      "provider": "opencode",
+      "model": "local/Qwen4-35B-A3B",
+      "family": "qwen",
+      "pool": "Local GPU"
+    }
+  },
+  "decision_model": {
+    "lifecycle": [
+      "orient",
+      "spec",
+      "architecture",
+      "parallel_build",
+      "verify_and_review",
+      "human_release"
+    ],
+    "routing_rules": [
+      {
+        "task": "Spec and orchestration",
+        "agent": "conductor",
+        "model": "gemini-4-neon",
+        "fallback": "gemini-4-neon",
+        "rule": "Coordinate specifications and assign work."
+      },
+      {
+        "task": "Discovery",
+        "agent": "context_engineer",
+        "model": "gemini-helium",
+        "fallback": "gemini-4-neon",
+        "rule": "Gather project context and identify dependencies."
+      },
+      {
+        "task": "Backend architecture",
+        "agent": "backend_architect",
+        "model": "gpt-6.3-astra",
+        "fallback": "gemini-4-neon",
+        "rule": "Define contracts and backend architecture."
+      },
+      {
+        "task": "Frontend UI",
+        "agent": "frontend_engineer",
+        "model": "opencode-go/minimax-m4",
+        "fallback": "gemini-4-neon",
+        "rule": "Implement UI using established components."
+      },
+      {
+        "task": "Backend and data APIs",
+        "agent": "data_engineer",
+        "model": "gpt-6.2-sol",
+        "fallback": "gemini-4-neon",
+        "rule": "Design data flows and verify migration safety."
+      },
+      {
+        "task": "Testing and QA",
+        "agent": "test_engineer",
+        "model": "gemini-helium",
+        "fallback": "gemini-4-neon",
+        "rule": "Run deterministic tests first."
+      },
+      {
+        "task": "Scheduled and routine operations",
+        "agent": "infra_devops_engineer",
+        "model": "opencode-go/deepseek-v4.1-flash",
+        "fallback": "deterministic",
+        "rule": "Use the cloud route during GPU Quiet Hours and for parent jobs."
+      },
+      {
+        "task": "Security review",
+        "agent": "security_engineer",
+        "model": "gemini-4-carbon",
+        "fallback": "Hold for an eligible independent reviewer",
+        "rule": "Require eligible independent review where the release gate applies."
+      },
+      {
+        "task": "Code review",
+        "agent": "code_reviewer",
+        "model": "gemini-4-carbon",
+        "fallback": "Hold for an eligible independent reviewer",
+        "rule": "Verify reviewer independence on the exact delivered SHA."
+      },
+      {
+        "task": "Debugging",
+        "agent": "debugger",
+        "model": "gpt-6.2-sol",
+        "fallback": "claude-opus-5-6",
+        "rule": "Escalate after two strikes."
+      },
+      {
+        "task": "Local GPU operations and performance",
+        "agent": "perf_observability_engineer",
+        "model": "local/Qwen4-35B-A3B",
+        "fallback": "opencode-go/deepseek-v4.1-flash",
+        "rule": "Use the local GPU when enabled and admitted, otherwise use the routine route."
+      }
+    ],
+    "escalation": {
+      "max_strikes": 2,
+      "target_model": "claude-opus-5-6"
+    },
+    "quiet_hours_policy": {
+      "weekdays_only": true,
+      "enabled": false,
+      "timezone": "America/New_York",
+      "window": "09:00-17:00",
+      "quiet_route": "opencode-go/deepseek-v4.1-flash",
+      "active_local_route": "local/Qwen4-35B-A3B"
+    },
+    "cross_family_review": {
+      "required": true,
+      "rule": "Reviewer model family must differ from all builder families on exact git SHA."
+    },
+    "handoff_policy": {
+      "max_turns": 25,
+      "file": "STATE.md"
+    },
+    "router": {
+      "mode": "deterministic",
+      "protocol": "deterministic",
+      "enabled": false,
+      "model": "deterministic",
+      "provider": "local",
+      "pool": "Deterministic tools",
+      "endpoint": "",
+      "fallback_endpoints": [],
+      "api_key_env": "",
+      "timeout_seconds": 6.0,
+      "min_confidence": 0.55
+    }
+  },
+  "harnesses": {
+    "antigravity": { "enabled": true, "skills_dir": "~/.gemini/config/skills" },
+    "t3": { "enabled": false, "skills_dir": "" },
+    "codex": { "enabled": true, "skills_dir": "~/.codex/skills" },
+    "opencode": { "enabled": true, "skills_dir": "~/.config/opencode/skills" },
+    "claude": { "enabled": false, "skills_dir": "~/.claude/skills" },
+    "cursor": { "enabled": false, "skills_dir": "~/.cursor/skills" },
+    "orca": { "enabled": false, "skills_dir": "~/.orca/skills" },
+    "copilot": { "enabled": false, "skills_dir": "~/.copilot/skills" },
+    "windsurf": { "enabled": false, "skills_dir": "~/.codeium/windsurf/skills" },
+    "cline": { "enabled": false, "skills_dir": "~/.cline/skills" },
+    "roo": { "enabled": false, "skills_dir": "~/.roo/skills" },
+    "aider": { "enabled": false, "skills_dir": "~/.aider/skills" },
+    "zed": { "enabled": false, "skills_dir": "~/.config/zed/skills" },
+    "kiro": { "enabled": false, "skills_dir": "~/.kiro/skills" },
+    "amp": { "enabled": false, "skills_dir": "~/.config/amp/skills" },
+    "hermes": { "enabled": false, "skills_dir": "~/.hermes/skills" },
+    "cloudroom": { "enabled": false, "skills_dir": "" },
+    "capy": { "enabled": false, "skills_dir": "" },
+    "synara": { "enabled": false, "skills_dir": "" },
+    "paseo": { "enabled": false, "skills_dir": "" },
+    "openhands": { "enabled": false, "skills_dir": "~/.openhands/skills" },
+    "maestri": { "enabled": false, "skills_dir": "" },
+    "devin": { "enabled": false, "skills_dir": "" },
+    "paradev": { "enabled": false, "skills_dir": "" },
+    "pi": { "enabled": false, "skills_dir": "~/.pi/agent/skills" },
+    "droid": { "enabled": false, "skills_dir": "~/.factory/skills" },
+    "warp": { "enabled": false, "skills_dir": "~/.warp/skills" },
+    "vibe": { "enabled": false, "skills_dir": "~/.vibe/skills" },
+    "goose": { "enabled": false, "skills_dir": "~/.config/goose/skills" },
+    "traycer": { "enabled": false, "skills_dir": "" },
+    "grok-build": { "enabled": false, "skills_dir": "~/.grok/skills" }
+  }
+}

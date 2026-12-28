@@ -1,0 +1,5 @@
+include LICENSE README.md DECISION_MODEL.md manifest.json
+include agents/*.md
+include skills/*/SKILL.md
+include commands/igniterail.md
+include templates/chart_template.html

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "igniterail"
+version = "1.3.0"
+description = "Map any AI subscriptions, gateways, and optional local GPU onto 11 specialist engineering agents across 31+ harnesses."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+dependencies = []
+authors = [{ name = "Alpha Ranch AI" }]
+
+[project.urls]
+Homepage = "https://alpharanchai.com/igniterail/"
+Repository = "https://github.com/Alpha-Ranch/igniterail"
+
+[project.scripts]
+igniterail = "igniterail.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["igniterail*"]

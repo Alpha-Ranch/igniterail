@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+IgniteRail-Stack.html
+*.png
+STATE.md
+.igniterail/
+.ignitestack/
+build/
+dist/
+*.egg-info/
