@@ -79,10 +79,10 @@
       "use": "Modules, adapters, refactors, log scans, regression tests"
     },
     {
-      "name": "Agnes 3.0 Flash / 2.5 Pro · GLM-5.4",
+      "name": "Agnes 3.0 Flash / 3.1 Pro · GLM-5.4",
       "provider": "opencode",
       "model": "agnes/agnes-3.0-flash",
-      "pro_model": "agnes/agnes-2.5-pro",
+      "pro_model": "agnes/agnes-3.1-pro",
       "alt_model": "opencode-go/glm-5.4",
       "family": "agnes",
       "quiet_hours_safe": true,
@@ -164,6 +164,9 @@
     "deepseek-v4.1-flash": "deepseek",
     "deepseek-v4.1-flash-fast": "deepseek",
     "deepseek-v4-pro": "deepseek",
+    "agnes-3.1-pro": "agnes",
+    "agnes-3.1-flash": "agnes",
+    "agnes-3.0-pro": "agnes",
     "agnes-3.0-flash": "agnes",
     "agnes-2.5-pro": "agnes",
     "agnes-2.5-flash": "agnes",

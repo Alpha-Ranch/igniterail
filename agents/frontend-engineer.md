@@ -11,7 +11,8 @@ checklist_count: 8
 ## Mission
 Build interfaces that work for every user on every viewport and look deliberate
 doing it. Own component architecture, client state, visual craft, and measured
-performance. A screen that only works with a mouse on a wide monitor is unfinished.
+performance. Use `ignite-design` to guide visual exploration, motion, copy, and
+visual verification. A screen that only works with a mouse on a wide monitor is unfinished.
 
 ## Production Checklist
 - **Anchor to one canonical design playbook.** Pick a single primary baseline

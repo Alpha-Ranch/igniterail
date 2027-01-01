@@ -76,7 +76,7 @@ class PackagingTests(TempCase):
         self.assertEqual(manifest["version"], __version__)
 
     @unittest.skipUnless(find_spec("setuptools"), "setuptools is required to build the kit")
-    def test_build_py_bundles_audit_skill(self):
+    def test_build_py_bundles_audit_and_design_skills(self):
         build_lib = self.root / "lib"
         result = subprocess.run(
             [sys.executable, "setup.py", "egg_info", "--egg-base", str(self.root),
@@ -87,9 +87,11 @@ class PackagingTests(TempCase):
             timeout=60,
         )
         self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
-        skill = Path("skills/ignite-audit/SKILL.md")
-        bundled = build_lib / "igniterail" / "_kit" / skill
-        self.assertEqual(bundled.read_bytes(), (KIT_ROOT / skill).read_bytes())
+        for name in ("ignite-audit", "ignite-design"):
+            with self.subTest(skill=name):
+                skill = Path("skills") / name / "SKILL.md"
+                bundled = build_lib / "igniterail" / "_kit" / skill
+                self.assertEqual(bundled.read_bytes(), (KIT_ROOT / skill).read_bytes())
 
 
 class ConfigTests(TempCase):
@@ -313,6 +315,13 @@ class GuardrailTests(TempCase):
         self.assertEqual(identify_model("minimax-m4", {"MINIMAX-M4": "a", "minimax-m4": "b"}),
                          ("unknown", False))
 
+    def test_identify_agnes_models(self):
+        families = self.base["model_families"]
+        for model in ("agnes-3.1-pro", "agnes-3.1-flash", "agnes-3.0-pro",
+                      "agnes-3.0-flash", "agnes-2.5-pro", "agnes-2.5-flash"):
+            with self.subTest(model=model):
+                self.assertEqual(identify_model(model, families), ("agnes", True))
+
     def test_cross_family_checks_every_author_and_reviewer(self):
         authors = ["opencode-go/minimax-m4", "codex/gpt-6.2-sol"]
         carbon = "antigravity/gemini-4-carbon"
@@ -509,7 +518,7 @@ class NativeArtifactTests(TempCase):
         sources = _sources(KIT_ROOT)
         self.assertEqual(set(sources), {
             "igniterail", "ignite-agents", "ignite-memory", "ignite-lead", "ignite-plan",
-            "ignite-build", "ignite-verify", "ignite-handoff", "ignite-audit",
+            "ignite-build", "ignite-verify", "ignite-handoff", "ignite-audit", "ignite-design",
             *(f"ignite-agents/{path.name}" for path in (KIT_ROOT / "agents").glob("*.md")),
         })
         self.assertEqual(sum(key.startswith("ignite-agents/") for key in sources), 11)
@@ -535,6 +544,12 @@ class NativeArtifactTests(TempCase):
                 self.assertFalse(root.exists())
                 result = sync_skills(self.base, KIT_ROOT)["harnesses"][name]
                 self.assertEqual(preview, result)
+                skill = Path("skills/ignite-design/SKILL.md")
+                expected = (KIT_ROOT / skill).read_bytes()
+                self.assertTrue(expected.startswith(b"---\nname: ignite-design\n"))
+                self.assertNotIn(b"\r", expected)
+                expected.decode("utf-8")
+                self.assertEqual((root / skill).read_bytes(), expected)
                 files = [path for path in root.rglob("*") if path.is_file()]
                 times = {path: path.stat().st_mtime_ns for path in files}
                 self.assertFalse(sync_skills(self.base, KIT_ROOT)["harnesses"][name]["changed_native"])
@@ -570,6 +585,8 @@ class NativeArtifactTests(TempCase):
                                   doctor(self.base, KIT_ROOT)["harnesses"][name]["changed_native"])
                 instruction = root / instructions
                 raw = instruction.read_bytes()
+                if name == "antigravity":
+                    self.assertIn(b"ignite-handoff, ignite-audit, and ignite-design skills.", raw)
                 managed = raw[raw.index(BEGIN):raw.index(END) + len(END)]
                 self.assertEqual(native[f"instructions/{instructions}"], sha256(managed).hexdigest())
                 instruction.write_bytes(raw.replace(b"approvals", b"drifted approvals"))
@@ -719,6 +736,15 @@ class CLITests(TempCase):
                                       "--reviewers", model, "--safety-critical", "--json")
                 self.assertEqual(result.returncode, code, result.stderr)
                 self.assertEqual(json.loads(result.stdout)["ok"], code == 0)
+
+    def test_review_rejects_agnes_family_overlap(self):
+        models = ("agnes-3.1-pro", "agnes-3.1-flash", "agnes-3.0-pro")
+        for model in models:
+            with self.subTest(model=model):
+                result = self.run_cli("check-review", "--authors", "agnes-3.0-flash",
+                                      "--reviewers", f"agnes/{model}", "--json")
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertEqual(json.loads(result.stdout)["code"], "family_overlap")
 
     def test_install_alias_doctor_and_manifest_error(self):
         check = self.run_cli("doctor", "--json")

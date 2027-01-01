@@ -1,8 +1,8 @@
 # IgniteRail
 
-Map your existing AI subscriptions, gateways, and local GPUs onto 11 specialist engineering agents, 9 skills, and one explicit Decision Model.
+Map your existing AI subscriptions, gateways, and local GPUs onto 11 specialist engineering agents, 10 skills, and one explicit Decision Model.
 
-**v1.3.0** · **MIT License** · **Python 3.11+** · **Zero Third-Party Dependencies** · **11 Specialists** · **9 Skills** · **31+ Harnesses**
+**v1.3.0** · **MIT License** · **Python 3.11+** · **Zero Third-Party Dependencies** · **11 Specialists** · **10 Skills** · **31+ Harnesses**
 
 **[Interactive Stack Configurator](https://alpharanchai.com/igniterail/)** · **[Full Documentation](https://alpharanchai.com/igniterail/docs.html)** · **[Decision Model Spec](DECISION_MODEL.md)** · **[Follow @Alpha_RanchAI on X](https://x.com/Alpha_RanchAI)**
 
@@ -77,7 +77,7 @@ The workflow starts with deterministic tools when they can answer the question. 
 
 ![IgniteRail Architecture Chart](docs/images/architecture-chart.png)
 
-## 11 specialist agents and 9 built-in skills
+## 11 specialist agents and 10 built-in skills
 
 Phase coverage and default slots come from the shipped agent definitions. Model IDs show the shipped manifest bindings, which your configured stack can replace.
 
@@ -106,6 +106,7 @@ Phase coverage and default slots come from the shipped agent definitions. Model 
 | `ignite-memory` | Build and query the local codebase index. |
 | `ignite-handoff` | Carry work forward in a one-page `STATE.md`. |
 | **`ignite-audit`** | Audit performance, cost, code, tests, and CI with measured evidence. |
+| **`ignite-design`** | Explore three visual directions, then design screens, brand marks, motion, and copy with visual QA. |
 
 > [!IMPORTANT]
 > **`ignite-audit` · No number, no theory.** Performance, cost, test, and CI changes need reproducible before-and-after measurements. A Defender from a different model family challenges each Finder candidate. Stop after two consecutive rounds with zero verified wins. Get explicit human approval before deleting code, tests, or data, closing PRs or issues, or merging changes to authentication, billing, or migrations.
@@ -124,6 +125,12 @@ Phase coverage and default slots come from the shipped agent definitions. Model 
 
 Audit changes use branches or worktrees and go through PRs. Start with `igniterail memory status`, route scans and profiling to the relevant specialists, and check GPU admission before assigning a local worker. [Audit skill and all six ground rules](skills/ignite-audit/SKILL.md)
 
+> **Design engineering (`ignite-design` + 8 community design skills)**
+>
+> Explore three visual directions, record the chosen design in `DESIGN.md`, and verify it across viewports. [Built-in design skill](skills/ignite-design/SKILL.md)
+>
+> Community references include [Huashu Design](https://github.com/alchaincyf/huashu-design), [Stitch Skills](https://github.com/google-labs-code/stitch-skills), [Logo Design Skill](https://github.com/kaankiziltug/logo-design-skill), [transitions.dev](https://github.com/Jakubantalik/transitions.dev), [Oil UI](https://github.com/oil-oil/oil-ui), [Reanimate](https://github.com/NiazMorshed2007/reanimate), [Motion Graphics Skills](https://github.com/charlie947/motion-graphics-skills), and [Better Microcopy](https://github.com/rileycx/better-microcopy).
+
 ## Providers, gateways, local GPU, and 31+ harnesses
 
 | Direct plan | Paid tier options in the configurator |
@@ -135,7 +142,9 @@ Audit changes use branches or worktrees and go through PRs. Start with `ignitera
 
 **Gateways.** **OpenCode Go** is a paid flat-rate pool with 41 paid models and three plan options in the configurator. Choose from $10 Go, $20 Teams, and $40 Go Plus. IgniteRail also supports OpenRouter, GitHub Copilot, Cursor, DevPass/ClinePass, direct open-weight APIs, and Bedrock/Vertex/Azure.
 
-**Local GPU.** Use Ollama, LM Studio, llama.cpp, vLLM, or Apple MLX. Local workers consume power and share an exclusive slot. **GPU Quiet Hours** are off by default. When enabled, the gate uses a daylight-saving-aware IANA timezone to block local dispatch during the configured window. Run `igniterail check-gpu --active N` before dispatch. Exit `0` admits another worker and `2` blocks it.
+**Direct Open-Weight APIs.** The direct API pool includes Agnes 3.1 Pro (`agnes-3.1-pro`), Agnes 3.0 Pro (`agnes-3.0-pro`), and Agnes 3.0 Flash (`agnes-3.0-flash`).
+
+**Local GPU.** Agnes 3.1 Flash open weights are identified by `Agnes-AI/Agnes-3.1-Flash`. Use Ollama, LM Studio, llama.cpp, vLLM, or Apple MLX. Local workers consume power and share an exclusive slot. **GPU Quiet Hours** are off by default. When enabled, the gate uses a daylight-saving-aware IANA timezone to block local dispatch during the configured window. Run `igniterail check-gpu --active N` before dispatch. Exit `0` admits another worker and `2` blocks it.
 
 | Built-in harnesses | Names accepted by the CLI |
 | --- | --- |

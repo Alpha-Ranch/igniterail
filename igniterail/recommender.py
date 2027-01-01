@@ -148,6 +148,11 @@ OPENCODE_GO_EXTRA_MODELS = (
     "opencode-go/muse-spark-1.2-contributor",
     "opencode-go/beam-contributor",
 )
+DIRECT_OPEN_API_EXTRA_MODELS = (
+    "agnes-3.1-pro",
+    "agnes-3.0-pro",
+    "agnes-3.0-flash",
+)
 BUILDER_AGENTS = ("frontend_engineer", "backend_architect", "data_engineer")
 
 
@@ -239,6 +244,8 @@ def _model_sources(pools):
             if name == "opencode_go":
                 pool = OPENCODE_GO_LABELS[pools[name]]
                 models += OPENCODE_GO_EXTRA_MODELS
+            elif name == "direct_open_apis":
+                models += DIRECT_OPEN_API_EXTRA_MODELS
             for model in models:
                 sources.setdefault(model, (provider, pool))
     return sources

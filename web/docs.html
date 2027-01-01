@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>IgniteRail Docs — Multi-Agent Engineering Stack &amp; CLI Reference</title>
-<meta name="description" content="IgniteRail v1.3.0 documentation: 11 specialist agents, 10 model slots, 6-phase lifecycle, 31 harnesses, 9 skills, guardrails, and the complete 14-command CLI reference.">
+<meta name="description" content="IgniteRail v1.3.0 documentation: 11 specialist agents, 10 model slots, 6-phase lifecycle, 31 harnesses, 10 skills, guardrails, and the complete 14-command CLI reference.">
 <meta name="theme-color" content="#09090b">
 <link rel="canonical" href="https://alpharanchai.com/igniterail/docs.html">
 <meta property="og:type" content="website">
@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@Alpha_RanchAI">
 <meta name="twitter:title" content="IgniteRail Docs — Multi-Agent Engineering Stack &amp; CLI Reference">
-<meta name="twitter:description" content="11 specialist agents, 10 model slots, 31 harnesses, 9 skills, and the full CLI reference for IgniteRail v1.3.0.">
+<meta name="twitter:description" content="11 specialist agents, 10 model slots, 31 harnesses, 10 skills, and the full CLI reference for IgniteRail v1.3.0.">
 <meta name="twitter:image" content="https://alpharanchai.com/igniterail/igniterail-chart.png">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3.5' fill='%2309090b'/%3E%3Cpath d='M5.4 1 8.4 6.2 5.4 14.6 2.4 6.2Z' fill='%2322d3ee'/%3E%3Cpath d='M5.4 1 8.4 6.2 5.4 7.8Z' fill='%2367e8f9'/%3E%3Cpath d='M5.4 1 2.4 6.2 5.4 7.8Z' fill='%230891b2'/%3E%3Cpath d='M10.6 4.2 14 7.6 10.6 11' fill='none' stroke='%2367e8f9' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -235,7 +235,7 @@ h4{font-size:.9375rem;font-weight:600;line-height:1.4}
 <div class="hero">
 <p class="eyebrow">IgniteRail v1.3.0 · Documentation</p>
 <h1>Multi-agent engineering stack &amp; CLI reference.</h1>
-<p class="hero-lede">Everything the kit ships: 11 specialist agents, 10 model slots, a 6-phase lifecycle, 9 skills, 31 harnesses, the guardrails that can stop a build, and all 14 public CLI commands with exact flags and exit codes.</p>
+<p class="hero-lede">Everything the kit ships: 11 specialist agents, 10 model slots, a 6-phase lifecycle, 10 skills, 31 harnesses, the guardrails that can stop a build, and all 14 public CLI commands with exact flags and exit codes.</p>
 <div class="hero-meta">
 <span class="chip chip--cyan">Python 3.11+ · stdlib only</span>
 <span class="chip chip--emerald">Local-first</span>
@@ -300,7 +300,7 @@ h4{font-size:.9375rem;font-weight:600;line-height:1.4}
 <div class="fact"><span class="fact-n">10</span><span class="fact-l">model slots</span></div>
 <div class="fact"><span class="fact-n">6</span><span class="fact-l">lifecycle phases</span></div>
 <div class="fact"><span class="fact-n">31</span><span class="fact-l">built-in harnesses</span></div>
-<div class="fact"><span class="fact-n">9</span><span class="fact-l">built-in skills</span></div>
+<div class="fact"><span class="fact-n">10</span><span class="fact-l">built-in skills</span></div>
 <div class="fact"><span class="fact-n">14</span><span class="fact-l">CLI commands</span></div>
 </div>
 
@@ -335,7 +335,7 @@ h4{font-size:.9375rem;font-weight:600;line-height:1.4}
 
 <h3>What ships in the box</h3>
 <div class="grid-2">
-<div class="card"><h4>Skills &amp; agent specs</h4><p>Nine managed skills plus eleven <code>agents/*.md</code> specs compile into native artifacts for each enabled harness — Markdown or TOML agent files, instruction blocks, and the <code>/igniterail</code> command.</p></div>
+<div class="card"><h4>Skills &amp; agent specs</h4><p>Ten managed skills plus eleven <code>agents/*.md</code> specs compile into native artifacts for each enabled harness — Markdown or TOML agent files, instruction blocks, and the <code>/igniterail</code> command.</p></div>
 <div class="card"><h4>Guardrail engines</h4><p><code>check-gpu</code> evaluates the optional quiet window in your IANA timezone; <code>check-review</code> resolves model families and proves reviewer independence on the delivered SHA.</p></div>
 <div class="card"><h4>Local memory</h4><p>A repository index under <code>.igniterail/memory/</code> ranks symbols, paths, headings, docstrings, and recorded decisions so specialists start from a brief instead of a full re-read.</p></div>
 <div class="card"><h4>Configurator &amp; chart</h4><p>The browser configurator writes a <code>manifest.json</code>; <code>igniterail chart</code> renders the roster and Decision Model as standalone HTML.</p></div>
@@ -491,8 +491,8 @@ igniterail agents --json</code></pre>
 
 <section class="doc-section" id="skills">
 <p class="eyebrow">05 · Skills</p>
-<h2>All 9 Built-in Skills</h2>
-<p class="lede">Skills are the workflow layer: the conductor reads them, the CLI enforces them, and sync installs them into every enabled harness. Nine skills ship in <code>skills/</code>.</p>
+<h2>All 10 Built-in Skills</h2>
+<p class="lede">Skills are the workflow layer: the conductor reads them, the CLI enforces them, and sync installs them into every enabled harness. Ten skills ship in <code>skills/</code>.</p>
 
 <div class="table-wrap">
 <table class="docs-table">
@@ -507,6 +507,7 @@ igniterail agents --json</code></pre>
 <tr data-filter-item><td class="mono">ignite-memory</td><td>Build and query the local repository index before broad source exploration.</td><td>Phase 01 orientation, and before any broad read or search.</td></tr>
 <tr data-filter-item><td class="mono">ignite-handoff</td><td>Compress a lead thread into a 1-page <code>STATE.md</code> at ~25 turns to eliminate quadratic context replay and start a fresh thread cleanly.</td><td>A thread passes ~25 turns or a milestone closes.</td></tr>
 <tr data-filter-item><td class="mono">ignite-audit</td><td>Run an adversarial codebase speed, slop, test-quality, and CI audit with cross-family Finder-vs-Defender verification, measured before/after metrics, and human approval gates.</td><td>You want measured wins instead of opinions about performance, tests, or CI.</td></tr>
+<tr data-filter-item><td class="mono">ignite-design</td><td>Design distinctive, non-generic interfaces, brand marks, purposeful motion, and clear UI microcopy with multi-direction exploration and cross-family visual verification.</td><td>Any screen, brand mark, motion, or UI-copy work — you want three real directions and an independent visual review before shipping.</td></tr>
 </tbody>
 </table>
 </div>
@@ -544,6 +545,45 @@ igniterail agents --json</code></pre>
 
 <div class="callout callout--cyan">
 <p><strong>Audit preflight:</strong> <code>igniterail memory status</code> → <code>igniterail check-review --authors &lt;finder&gt; --reviewers &lt;defender&gt; --safety-critical</code> → <code>igniterail check-gpu --active &lt;n&gt;</code> before any local GPU worker.</p>
+</div>
+
+<h3>Spotlight: <code>ignite-design</code></h3>
+<p class="tight">The design skill runs one workflow at a time, or the requested workflows in sequence. Each workflow ends at a gate: no screen is built past a proposal until the project owner picks a direction, and nothing ships until an independent reviewer from a different model family signs off on the tested revision. Released under IgniteRail's MIT License.</p>
+
+<h4>Design workflows</h4>
+<div class="table-wrap">
+<table class="docs-table">
+<thead><tr><th>#</th><th>Workflow</th><th>What it produces</th><th>Gate</th></tr></thead>
+<tbody>
+<tr data-filter-item><td class="num">01</td><td><strong>Multi-Direction Exploration (3-Proposal Gate)</strong></td><td>Three distinct proposals for the same representative screen, each with its own layout, palette, typography, and motion direction, compared on how well it serves the primary task. Purple or violet gradients only when the brand calls for them.</td><td>Select a direction with the project owner and lock the decisions in <code>DESIGN.md</code> before coding screens.</td></tr>
+<tr data-filter-item><td class="num">02</td><td><strong>Design-System &amp; Screen Architecture</strong></td><td>Starts from the manifest's <code>design_system</code> ID — <code>apple-hig</code>, <code>material-3</code>, <code>fluent-2</code>, <code>ibm-carbon</code>, <code>atlassian</code>, or <code>ant-design</code> — with one spacing scale applied to grid, components, and responsive layouts. Real product assets beat filler. Every screen is designed in its populated, loading, empty, error, and overflow states.</td><td>Overflow is tested with long labels and crowded data, not just the happy path.</td></tr>
+<tr data-filter-item><td class="num">03</td><td><strong>Logo &amp; Brand Mark Workflow</strong></td><td>Several silhouettes, with the strongest concept rebuilt as clean vector SVG geometry and checked in monochrome and as a <code>16px</code> favicon to catch detail that disappears.</td><td>Crop and safe zone verified in square and circular avatars on light and dark backgrounds.</td></tr>
+<tr data-filter-item><td class="num">04</td><td><strong>Purposeful Motion &amp; Frame-Accurate Transitions</strong></td><td>The state change the motion communicates, plus easing curve, frame rate, and timing specified frame by frame with key poses and the final resting state. Only the GPU-composited <code>transform</code> and <code>opacity</code> are animated.</td><td><code>prefers-reduced-motion</code> gets an immediate or subdued transition that communicates the same result; launch and demo animations stay code-driven with reproducible timing.</td></tr>
+<tr data-filter-item><td class="num">05</td><td><strong>Sharp UI Microcopy</strong></td><td>Buttons that name the action and its object — <code>Save manifest</code>, not <code>Submit</code> — errors that state the known cause and give a concrete recovery step, helper copy kept short and close to its field, and empty states that explain what is missing and offer the next action.</td><td>No label leaves the user guessing what the control will do.</td></tr>
+<tr data-filter-item><td class="num">06</td><td><strong>Cross-Family Visual QA &amp; Review Gate</strong></td><td><code>igniterail__test-engineer</code> exercises the designed states at <code>390px</code>, <code>1024px</code>, and <code>1440px</code> with viewport evidence captured, including a reduced-motion pass.</td><td><code>0px</code> horizontal page overflow, tap targets of at least <code>44px</code>, WCAG AA text contrast of at least <code>4.5:1</code>, and an eligible reviewer from a different model family via <code>igniterail check-review --authors &lt;builder-model&gt; --reviewers &lt;reviewer-model&gt;</code>.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h4>Curated Community Design Skills (8 Free Open-Source Repos)</h4>
+<p class="tight">Optional upstream design resources the skill points at. IgniteRail does not vendor them and they are not installed by <code>sync</code> — clone what you want into your own harness. <strong>Inspect each upstream repository's license before installing its skills.</strong></p>
+<div class="table-wrap">
+<table class="docs-table">
+<thead><tr><th>#</th><th>Community resource</th><th>Repository</th><th>Use</th></tr></thead>
+<tbody>
+<tr data-filter-item><td class="num">01</td><td><strong>Huashu Design</strong></td><td class="mono"><a href="https://github.com/alchaincyf/huashu-design" target="_blank" rel="noopener noreferrer" style="color:var(--cyan)">alchaincyf/huashu-design ↗</a></td><td>App screens, prototypes, slides, and a curated style library.</td></tr>
+<tr data-filter-item><td class="num">02</td><td><strong>Stitch Skills — Google Labs</strong></td><td class="mono"><a href="https://github.com/google-labs-code/stitch-skills" target="_blank" rel="noopener noreferrer" style="color:var(--cyan)">google-labs-code/stitch-skills ↗</a></td><td>Design workflows using Google Labs Stitch MCP.</td></tr>
+<tr data-filter-item><td class="num">03</td><td><strong>Logo Design Skill</strong></td><td class="mono"><a href="https://github.com/kaankiziltug/logo-design-skill" target="_blank" rel="noopener noreferrer" style="color:var(--cyan)">kaankiziltug/logo-design-skill ↗</a></td><td>Structured logo work from concept sketches to testing.</td></tr>
+<tr data-filter-item><td class="num">04</td><td><strong>transitions.dev</strong></td><td class="mono"><a href="https://github.com/Jakubantalik/transitions.dev" target="_blank" rel="noopener noreferrer" style="color:var(--cyan)">Jakubantalik/transitions.dev ↗</a></td><td>UI transition examples and motion patterns.</td></tr>
+<tr data-filter-item><td class="num">05</td><td><strong>Oil UI</strong></td><td class="mono"><a href="https://github.com/oil-oil/oil-ui" target="_blank" rel="noopener noreferrer" style="color:var(--cyan)">oil-oil/oil-ui ↗</a></td><td>Exploring distinct interface directions before building.</td></tr>
+<tr data-filter-item><td class="num">06</td><td><strong>Reanimate</strong></td><td class="mono"><a href="https://github.com/NiazMorshed2007/reanimate" target="_blank" rel="noopener noreferrer" style="color:var(--cyan)">NiazMorshed2007/reanimate ↗</a></td><td>Studying and rebuilding animations frame by frame.</td></tr>
+<tr data-filter-item><td class="num">07</td><td><strong>Motion Graphics Skills</strong></td><td class="mono"><a href="https://github.com/charlie947/motion-graphics-skills" target="_blank" rel="noopener noreferrer" style="color:var(--cyan)">charlie947/motion-graphics-skills ↗</a></td><td>15 code-driven motion skills for launch videos.</td></tr>
+<tr data-filter-item><td class="num">08</td><td><strong>Better Microcopy</strong></td><td class="mono"><a href="https://github.com/rileycx/better-microcopy" target="_blank" rel="noopener noreferrer" style="color:var(--cyan)">rileycx/better-microcopy ↗</a></td><td>Clearer buttons, dialogs, and error messages.</td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout callout--amber">
+<p><strong>License check first:</strong> these eight repositories are third-party and separately licensed. Read each upstream repository's license before installing its skills into a harness or shipping anything derived from it.</p>
 </div>
 </section>
 
@@ -713,14 +753,18 @@ opencode-go/beam-contributor</code></pre>
 <tr data-filter-item><td><strong>GitHub Copilot</strong></td><td class="mono">--copilot</td><td>Editor bundle: gpt-6.2-sol, claude-sonnet-5-6, gemini-helium, gemini-4-hydrogen.</td></tr>
 <tr data-filter-item><td><strong>Cursor</strong></td><td class="mono">--cursor-pro</td><td>Editor bundle: claude-sonnet-5-6, plus gpt-6.2-sol, gemini-helium, gemini-4-hydrogen when Copilot is not also selected.</td></tr>
 <tr data-filter-item><td><strong>DevPass / ClinePass</strong></td><td class="mono">--flat-gateway</td><td>Flat-rate gateway pool for the open models.</td></tr>
-<tr data-filter-item><td><strong>Direct Open-Weight APIs</strong></td><td class="mono">--direct-open-apis</td><td>DeepSeek, MiniMax, GLM, Kimi and friends called directly.</td></tr>
+<tr data-filter-item><td><strong>Direct Open-Weight APIs</strong></td><td class="mono">--direct-open-apis</td><td>DeepSeek, MiniMax, GLM, Kimi, Agnes 3.1 Pro (<code class="mono">agnes-3.1-pro</code>) and Agnes 3.0 Pro (<code class="mono">agnes-3.0-pro</code>) called directly.</td></tr>
 <tr data-filter-item><td><strong>Bedrock / Vertex / Azure</strong></td><td class="mono">--enterprise-cloud</td><td>Enterprise cloud: claude-opus-5-6, claude-sonnet-5-6, gemini-4-neon, gemini-4-carbon, gpt-6.2-sol, gpt-6.1-terra.</td></tr>
 </tbody>
 </table>
 </div>
 
+<h4>Direct Open-Weight APIs — Agnes 3.1 Pro &amp; Agnes 3.0 Pro</h4>
+<p class="tight">With <code>--direct-open-apis</code> the open pool is called by bare model ID: <code>deepseek-v4-pro</code>, <code>deepseek-v4.1-flash</code>, <code>minimax-m4</code>, <code>minimax-m3.1-flash</code> and <code>qwen4-max</code>, plus <code>agnes-3.1-pro</code>, <code>agnes-3.0-pro</code> and <code>agnes-3.0-flash</code>. <strong>Agnes 3.1 Pro</strong> and <strong>Agnes 3.0 Pro</strong> are the hosted-API Pro tiers; the bundled routine worker reads <strong>Agnes 3.0 Flash / 3.1 Pro · GLM-5.4</strong>. <code>--openrouter</code> and <code>--flat-gateway</code> keep the five base open models — the Agnes Pro tiers arrive through the direct API pool.</p>
+
 <h3>Local GPU runtimes</h3>
 <p class="tight">A local GPU is optional and exclusive — <code>guardrails.concurrency.max_local_gpu</code> is <code>1</code>, and the local slot costs power rather than subscription quota. Pick the runtime you already run with <code>--local-runtime</code>.</p>
+<p class="tight">Open weights run here too: <strong>Agnes 3.1 Flash</strong> (<code>Agnes-AI/Agnes-3.1-Flash</code>) ships as open weights and loads on any of the runtimes below, so it is a candidate for the local slot whenever GPU Quiet Hours allow a worker.</p>
 <div class="table-wrap">
 <table class="docs-table">
 <thead><tr><th>Runtime</th><th>Flag value</th><th>Typical use</th></tr></thead>

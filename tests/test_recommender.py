@@ -347,9 +347,14 @@ class RecommenderTests(unittest.TestCase):
                 self.assertEqual(manifest["lead"]["model"].startswith("opencode-go/"),
                                  flag == "opencode_go")
                 if flag != "opencode_go":
-                    self.assertEqual([pick["model"] for pick in eligible_models({flag: True})], [
-                        "deepseek-v4-pro", "deepseek-v4.1-flash", "minimax-m4", "minimax-m3.1-flash", "qwen4-max",
-                    ])
+                    expected = [
+                        "deepseek-v4-pro", "deepseek-v4.1-flash", "minimax-m4",
+                        "minimax-m3.1-flash", "qwen4-max",
+                    ]
+                    if flag == "direct_open_apis":
+                        expected += ["agnes-3.1-pro", "agnes-3.0-pro", "agnes-3.0-flash"]
+                    self.assertEqual([pick["model"] for pick in eligible_models({flag: True})],
+                                     expected)
 
     def test_invalid_universal_inputs(self):
         for kwargs in (
